@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<!--
+  SITE HISTÓRICO DA ESCOLA ESTADUAL DOM BARRETO · CAMPINAS
+  Projeto de extensão · Sistemas de Informação · Anhanguera
+  Autor: Gabriel de Oliveira Cabreira Sanches
+
+  Arquivos: index.html (estrutura), style.css (aparência), script.js (interações)
+  e a pasta img/ (fotos). Cada seção abaixo tem um comentário com o nome dela.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE Dom Barreto · Fio da Memória</title>
+<meta name="description" content="Museu digital da Escola Estadual Dom Barreto, em Campinas: da antiga fábrica de seda à escola de gerações.">
+<!-- Ícone da aba (monograma DB) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b3328'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23e8c987' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' font-style='italic' fill='%23e8c987'%3EDB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#1b3328">
+<!-- Prévia ao compartilhar (WhatsApp, Facebook etc.).
+     Depois de publicar o site, troque "fachada.jpg" pelo endereço completo, ex.: https://seu-site/img/fachada.jpg -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"School","name":"Escola Estadual Dom Barreto","foundingDate":"1925",
+"address":{"@type":"PostalAddress","streetAddress":"Av. General Carneiro, 120 - Ponte Preta","addressLocality":"Campinas","addressRegion":"SP","postalCode":"13041-306","addressCountry":"BR"},
+"telephone":"+55-19-3236-6120","email":"e018797a@educacao.sp.gov.br",
+"sameAs":["https://www.instagram.com/escoladombarreto/","https://www.facebook.com/EEDomBarreto/"]}
+</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="EE Dom Barreto · Fio da Memória">
+<meta property="og:description" content="Da antiga fábrica de seda à escola de gerações: a história da Escola Estadual Dom Barreto, em Campinas.">
+<meta property="og:image" content="https://gabrielocsanches13-coder.github.io/memorial-dom-barreto/fachada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#historia">Pular para o conteúdo</a>
+
+<!-- Abertura: contador de anos -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-marca" aria-hidden="true">
+    <svg class="lm-elipses" viewBox="0 0 320 220"><ellipse cx="160" cy="110" rx="150" ry="64"/><circle cx="160" cy="110" r="96"/></svg>
+    <svg class="lm-gira" viewBox="0 0 80 80"><g fill="#e8c987"><rect x="36" y="4" width="8" height="8" rx="1.5"/><rect x="36" y="68" width="8" height="8" rx="1.5"/><rect x="64" y="20" width="8" height="8" rx="1.5"/><rect x="64" y="52" width="8" height="8" rx="1.5"/><rect x="8" y="20" width="8" height="8" rx="1.5"/><rect x="8" y="52" width="8" height="8" rx="1.5"/></g><ellipse cx="40" cy="40" rx="11" ry="16" fill="#f4ecdc"/><path d="M31 34c6 2 12 2 18 0M30 40c7 2 13 2 20 0M31 46c6 2 12 2 18 0" fill="none" stroke="#b8924a" stroke-width="1.3"/></svg>
+  </div>
+  <span class="loader-ano" id="loaderAno">1923</span>
+  <span class="loader-txt">Desenrolando o fio da memória</span>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="topo" id="topo">
+  <a href="#inicio" class="marca">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 27V13h7a7 7 0 0 1 0 14h-7Zm12-14h5a3.5 3.5 0 0 1 0 7h-5m0 0h5.5a3.5 3.5 0 0 1 0 7H24V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span>EE Dom Barreto</span>
+  </a>
+  <p class="local" aria-live="polite"><span class="local-rot">Você está em</span> <b id="localNome">Início</b></p>
+  <label class="calmo" title="Desliga as animações">
+    <input type="checkbox" id="modoCalmo">
+    <span class="calmo-trilho" aria-hidden="true"><span class="calmo-bola"></span></span>
+    <span class="calmo-txt">Modo calmo</span>
+  </label>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" class="menu">
+    <a href="#historia">História</a>
+    <a href="#linha">Linha do tempo</a>
+    <a href="#seda">A seda</a>
+    <a href="#patrimonio">Patrimônio</a>
+    <a href="#acervo">Acervo</a>
+    <a href="#patrono">Patrono</a>
+    <a href="#comunidade">Comunidade</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- INÍCIO -->
+<div class="hero-trilho" id="heroTrilho">
+<section class="hero" id="inicio">
+  <div class="hero-sombra" aria-hidden="true"></div>
+  <div class="hero-particulas" aria-hidden="true"><i style="--x:43%;--t:13.6s;--d:-5.5s;--s:2.1px"></i><i style="--x:70%;--t:7.7s;--d:-8.2s;--s:4.7px"></i><i style="--x:29%;--t:7.3s;--d:-6.1s;--s:2.2px"></i><i style="--x:13%;--t:10.9s;--d:-0.8s;--s:3.7px"></i><i style="--x:30%;--t:11.4s;--d:-8.2s;--s:2.2px"></i><i style="--x:76%;--t:9.8s;--d:-13.7s;--s:2.1px"></i><i style="--x:19%;--t:9.0s;--d:-2.0s;--s:2.4px"></i><i style="--x:41%;--t:10.9s;--d:-9.5s;--s:2.3px"></i><i style="--x:75%;--t:11.5s;--d:-5.2s;--s:3.6px"></i><i style="--x:10%;--t:11.0s;--d:-8.7s;--s:3.5px"></i><i style="--x:70%;--t:10.0s;--d:-4.4s;--s:3.8px"></i><i style="--x:60%;--t:9.5s;--d:-3.5s;--s:2.5px"></i><i style="--x:33%;--t:7.6s;--d:-4.2s;--s:3.5px"></i><i style="--x:45%;--t:12.1s;--d:-4.0s;--s:4.9px"></i><i style="--x:17%;--t:10.6s;--d:-2.3s;--s:3.0px"></i><i style="--x:64%;--t:10.0s;--d:-13.5s;--s:2.2px"></i><i style="--x:73%;--t:11.0s;--d:-12.3s;--s:2.9px"></i><i style="--x:90%;--t:9.5s;--d:-7.0s;--s:4.4px"></i></div>
+  <!-- Fundo de seda animado, desenhado pela placa de vídeo (WebGL) -->
+  <canvas class="seda-fundo" id="sedaFundo" aria-hidden="true"></canvas>
+  <div class="hero-palco"><div class="hero-txt" id="heroTxt">
+    <p class="sobre">Escola Estadual · Campinas · um lugar de <span class="gira" id="gira" aria-live="off"><span class="gira-p">memória</span></span></p>
+    <h1 class="split"><span>Uma escola</span><span>tecida em</span><span><em>fios de seda.</em></span></h1>
+    <p class="lead reveal">Um museu digital sobre a escola, sobre o prédio tombado onde ela funciona e sobre a fábrica de seda que existiu ali antes dela.</p>
+  </div></div>
+
+  <figure class="hero-arte" id="heroArte" aria-label="Ilustração do prédio histórico de tijolos com chaminé e amoreiras">
+    <span class="portal-halo" aria-hidden="true"><i></i><i></i></span>
+    <svg class="hero-fios" viewBox="0 0 600 520" aria-hidden="true">
+      <path d="M-260 210C-60 250 90 330 229 436"/>
+      <path d="M-260 300C-70 320 100 380 229 438"/>
+      <path d="M-260 390C-80 400 110 420 229 440"/>
+    </svg>
+    <!-- Cena 3D: três camadas da mesma ilustração em profundidades diferentes -->
+    <div class="cena" id="cena">
+      <svg class="camada c-fundo" viewBox="0 0 600 520" aria-hidden="true">
+        <defs>
+          <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15291f"/><stop offset=".55" stop-color="#24463a"/><stop offset="1" stop-color="#55603f"/></linearGradient>
+          <linearGradient id="tij" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0644a"/><stop offset="1" stop-color="#83432c"/></linearGradient>
+          <linearGradient id="creme" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead4"/><stop offset="1" stop-color="#d8c6a0"/></linearGradient>
+          <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5d4c"/><stop offset="1" stop-color="#1b3328"/></linearGradient>
+          <linearGradient id="luzJ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9a"/><stop offset="1" stop-color="#c8913f"/></linearGradient>
+          <radialGradient id="sol" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f8e7b5"/><stop offset="1" stop-color="#c9a35a"/></radialGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#e8c987" stop-opacity=".35"/><stop offset="1" stop-color="#e8c987" stop-opacity="0"/></radialGradient>
+          <radialGradient id="portaLuz" cx=".5" cy=".8" r=".7"><stop offset="0" stop-color="#e8b867" stop-opacity=".55"/><stop offset="1" stop-color="#1b3328" stop-opacity="0"/></radialGradient>
+          <pattern id="tijolos" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 8h16M0 4h16M8 0v4M0 4v4M16 4v4" stroke="#5e2b1a" stroke-width=".5" opacity=".4" fill="none"/></pattern>
+          <g id="janCima"><rect x="-3" y="-6" width="42" height="6" fill="url(#creme)"/><rect width="36" height="56" fill="url(#vidro)"/><path d="M12 0v56M24 0v56M0 14h36M0 28h36M0 42h36" stroke="#efe3c8" stroke-width="1.6"/><rect width="36" height="56" fill="none" stroke="#efe3c8" stroke-width="2.4"/><rect x="-4" y="56" width="44" height="5" fill="url(#creme)"/></g>
+          <g id="janBaixo"><rect x="-6" y="-12" width="48" height="8" fill="url(#creme)"/><rect x="-3" y="-4" width="42" height="3" fill="#c9b48c"/><rect width="36" height="54" fill="url(#vidro)"/><path d="M9 0v54M18 0v54M27 0v54M0 13h36M0 41h36" stroke="#efe3c8" stroke-width="1.1"/><circle cx="18" cy="27" r="9" fill="none" stroke="#efe3c8" stroke-width="1.4"/><circle cx="18" cy="27" r="3.5" fill="none" stroke="#efe3c8" stroke-width="1.2"/><rect width="36" height="54" fill="none" stroke="#efe3c8" stroke-width="2.4"/><rect x="-5" y="54" width="46" height="6" fill="url(#creme)"/></g>
+          <g id="arvore"><path d="M-4 46 -2 0h4l2 46Z" fill="#3b2a1d"/><circle cx="0" cy="-10" r="30" fill="#2f5a45"/><circle cx="-17" cy="3" r="20" fill="#284c3b"/><circle cx="17" cy="1" r="22" fill="#3a6b52"/><circle cx="-6" cy="-26" r="16" fill="#4a7d62"/><circle cx="10" cy="-18" r="10" fill="#5a8d70" opacity=".7"/><g fill="#7a2638"><circle cx="-12" cy="-8" r="2.2"/><circle cx="14" cy="-2" r="2.2"/><circle cx="2" cy="-28" r="2"/><circle cx="-20" cy="6" r="2"/></g></g>
+        </defs>
+        <rect width="600" height="520" fill="url(#ceu)"/>
+        <circle cx="470" cy="112" r="120" fill="url(#halo)"/>
+        <circle cx="470" cy="112" r="54" fill="url(#sol)"/>
+        <g class="estrelas" fill="#f4ecdc"><circle cx="90" cy="70" r="1.6"/><circle cx="180" cy="40" r="1.2"/><circle cx="300" cy="90" r="1.4"/><circle cx="560" cy="250" r="1.2"/><circle cx="60" cy="170" r="1"/><circle cx="250" cy="150" r="1.1"/><circle cx="370" cy="40" r="1.3"/></g>
+        <path d="M0 360C70 330 130 345 200 330s140-30 220-10 130 10 180-5V520H0Z" fill="#1f3b2f" opacity=".85"/>
+        <path d="M0 395c90-25 170-10 260-22s180-5 340-20V520H0Z" fill="#183027"/>
+      </svg>
+      <svg class="camada c-meio" viewBox="0 0 600 520" aria-hidden="true">
+        <g class="chamine">
+          <path d="M432 150h38l-5 290h-28Z" fill="url(#tij)"/><path d="M432 150h38l-5 290h-28Z" fill="url(#tijolos)"/>
+          <rect x="426" y="140" width="50" height="14" rx="2" fill="#6b3220"/><rect x="430" y="200" width="42" height="5" fill="#6b3220" opacity=".7"/>
+          <path class="fumaca" d="M451 132c-14-18 10-26-2-46s14-30 4-52" fill="none" stroke="#e6d7bb" stroke-width="6" stroke-linecap="round" opacity=".25"/>
+        </g>
+        <!-- corpo do prédio -->
+        <rect x="70" y="226" width="320" height="214" fill="url(#tij)"/><rect x="70" y="226" width="320" height="214" fill="url(#tijolos)"/>
+        <rect x="58" y="206" width="16" height="234" fill="url(#creme)"/><rect x="386" y="206" width="16" height="234" fill="url(#creme)"/>
+        <path d="M54 196h120v-10h112v10h120v32H54Z" fill="url(#creme)"/>
+        <rect x="54" y="226" width="352" height="4" fill="#b9a479"/>
+        <text x="230" y="214" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11.5" letter-spacing="3.2" fill="#2c4f3f" font-weight="700">EE DOM BARRETO</text>
+        <rect x="54" y="428" width="352" height="12" fill="url(#creme)"/>
+        <!-- janelas -->
+        <use href="#janCima" x="94" y="248"/><use href="#janCima" x="330" y="248"/>
+        <use href="#janCima" x="190" y="248"/><use href="#janCima" x="234" y="248"/>
+        <use href="#janBaixo" x="94" y="356"/><use href="#janBaixo" x="330" y="356"/>
+        <g class="luzes"><rect class="acesa a1" x="96" y="250" width="32" height="52" fill="url(#luzJ)"/><rect class="acesa a2" x="236" y="250" width="32" height="52" fill="url(#luzJ)"/><rect class="acesa a3" x="332" y="358" width="32" height="50" fill="url(#luzJ)"/></g>
+        <!-- portal com sacada -->
+        <rect x="178" y="316" width="104" height="124" fill="url(#creme)"/>
+        <rect x="183" y="322" width="9" height="30" fill="#b9a98a"/><rect x="268" y="322" width="9" height="30" fill="#b9a98a"/>
+        <path d="M196 440v-66a34 34 0 0 1 68 0v66Z" fill="#e2d3b2"/>
+        <path d="M202 440v-64a28 28 0 0 1 56 0v64Z" fill="#1b3328"/>
+        <path d="M202 440v-64a28 28 0 0 1 56 0v64Z" fill="url(#portaLuz)"/>
+        <path d="M230 348v92M208 380h44M208 408h44" stroke="#c9a35a" stroke-width="1.4" opacity=".8"/>
+        <circle cx="200" cy="334" r="3" fill="#f6dc9a" class="lampiao"/><circle cx="260" cy="334" r="3" fill="#f6dc9a" class="lampiao"/>
+        <rect x="170" y="310" width="120" height="8" fill="url(#creme)"/>
+        <rect x="174" y="292" width="112" height="18" fill="url(#creme)"/>
+        <g fill="#8a6a45" opacity=".75"><circle cx="184" cy="301" r="3.3"/><circle cx="194" cy="301" r="3.3"/><circle cx="204" cy="301" r="3.3"/><circle cx="214" cy="301" r="3.3"/><circle cx="224" cy="301" r="3.3"/><circle cx="234" cy="301" r="3.3"/><circle cx="244" cy="301" r="3.3"/><circle cx="254" cy="301" r="3.3"/><circle cx="264" cy="301" r="3.3"/><circle cx="274" cy="301" r="3.3"/></g>
+        <rect x="170" y="288" width="120" height="5" fill="#efe3c8"/>
+        <!-- bandeiras -->
+        <path d="M190 292 176 226M270 292 284 226" stroke="#3b3a33" stroke-width="1.6"/>
+        <g class="bandeira b1"><g transform="matrix(1.3 -.3 .2857 1.4286 150 232)"><rect width="20" height="14" fill="#009c3b"/><path d="M1.8 7 10 1.3 18.2 7 10 12.7Z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.5" fill="#002776"/><path d="M6.6 6.3c2.2-.7 4.6-.4 6.8.9" fill="none" stroke="#fff" stroke-width=".7"/></g></g>
+        <g class="bandeira b2"><path d="M284 226c10 4 18 2 26 6l-4 20c-8-4-16-2-26-6Z" fill="#f4ecdc"/><path d="M285 231c9 3 16 2 24 5M283 237c9 3 16 2 24 5M282 242c9 3 16 2 24 5" stroke="#1d1b16" stroke-width="2"/><path d="M284 226c4 1 7 1 10 2l-1 9c-3 0-6-1-9-2Z" fill="#9b2335"/></g>
+        <!-- escada e vasos -->
+        <rect x="186" y="432" width="88" height="8" fill="#cbbd9c"/><rect x="194" y="426" width="72" height="6" fill="#ddd0b0"/>
+        <g fill="#3d6e55"><path d="M184 428c-6-14-2-26 4-30 0 10 6 6 6 18 4-8 10-8 10-2-4 2-6 8-8 14Z"/><path d="M276 428c6-14 2-26-4-30 0 10-6 6-6 18-4-8-10-8-10-2 4 2 6 8 8 14Z"/></g>
+      </svg>
+      <svg class="camada c-frente" viewBox="0 0 600 520" aria-hidden="true">
+        <path d="M0 440h600v80H0Z" fill="#14281f"/>
+        <path d="M0 440h600" stroke="#2c4f3f" stroke-width="2"/>
+        <use href="#arvore" x="30" y="400"/><use href="#arvore" x="520" y="398"/><use href="#arvore" x="572" y="412"/>
+        <path class="fio-hero" d="M-10 480C80 470 120 500 200 470S330 380 420 430 540 500 610 455" fill="none" stroke="#e8c987" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse class="casulo" cx="200" cy="470" rx="11" ry="7" fill="#f4ecdc"/>
+        <g class="mariposa"><g transform="scale(.65)"><path d="M0 0c-8-8-16-6-14 2 2 6 10 4 14-2Zm0 0c8-8 16-6 14 2-2 6-10 4-14-2Z" fill="#efe3c8"/><path d="M0-3v7" stroke="#8a6a45" stroke-width="1.4"/></g></g>
+      </svg>
+      <div class="brilho" aria-hidden="true"></div>
+    </div>
+    <figcaption class="sr">Ilustração da fachada atual da escola, com a chaminé da antiga fábrica de seda e as amoreiras.</figcaption>
+  </figure>
+
+  <!-- Etapas da história que acendem conforme a página rola -->
+  <ol class="hero-etapas" id="heroEtapas" aria-label="A história em quatro etapas">
+    <li><button type="button" data-p=".2"><span class="he-n">01</span><span class="he-t">A fábrica de seda</span></button><div class="he-txt"><p>Nesta quadra, cerca de mil operários transformavam casulos em fio e em tecido.</p></div></li>
+    <li><button type="button" data-p=".5"><span class="he-n">02</span><span class="he-t">Do casulo ao fio</span></button><div class="he-txt"><p>Neste prédio funcionava o Instituto de Sericultura, onde se criavam os bichos-da-seda que davam o fio para a fábrica.</p></div></li>
+    <li><button type="button" data-p=".72"><span class="he-n">03</span><span class="he-t">O prédio vira escola</span></button><div class="he-txt"><p>1982 · Restaurado pela Conesp, o antigo prédio da seda é preparado para receber os alunos da Dom Barreto.</p></div></li>
+    <li><button type="button" data-p=".93"><span class="he-n">04</span><span class="he-t">Patrimônio de Campinas</span></button><div class="he-txt"><p>Tombado pelo CONDEPACC, o prédio é protegido por lei. A escola segue aqui, ensinando dentro da própria história.</p></div></li>
+  </ol>
+
+  <a class="hero-rolar" id="heroRolar" href="#historia"><span>Role para descobrir a história</span></a>
+</section>
+</div>
+
+
+<!-- REVELAÇÃO: máscara circular -->
+<section class="revela" id="revela" aria-label="Fachada da escola revelada ao rolar">
+  <div class="revela-fixa">
+    <p class="revela-antes">Role para abrir as portas do arquivo</p>
+    <div class="revela-mascara" id="mascara">
+      <img src="fachada-hd.jpg" alt="Fachada da EE Dom Barreto, com tijolos aparentes, sacada e a porta em arco da entrada principal" width="1280" height="962" loading="lazy">
+      <div class="revela-txt">
+        <span>Av. General Carneiro, 120</span>
+        <strong>Onde a seda virou saber</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSSA HISTÓRIA -->
+<section class="band curvas-bg creme" id="historia">
+  <div class="cab reveal">
+    <p class="sobre">Nossa história</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">Dois endereços, uma mesma escola</h2>
+  </div>
+  <!-- Manifesto em tipografia mista (inspirado no site do Lando Norris) -->
+  <p class="manifesto" id="manifesto">Preservar a <em>memória</em>, ensinar dentro do <em class="circulado">patrimônio<svg class="rabisco" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path d="M150 8C70 4 10 24 12 56s70 46 150 44 132-22 128-52S220 6 120 14 40 40 52 70" pathLength="1"/></svg></em> e formar <em>gerações</em> onde antes se tecia <em>seda</em>.</p>
+  <div class="historia-curta reveal">
+    <p class="historia-lead">A Dom Barreto nasceu em 1925. Por 52 anos, funcionou num prédio da Avenida da Saudade que o <cite>Correio Popular</cite> apontava como o mais antigo prédio escolar de Campinas.</p>
+    <p>Décadas depois, a escola já não cabia ali. Pais, professores e vizinhos se mobilizaram, e ela ganhou um novo endereço: um prédio de tijolos que tinha pertencido a uma fábrica de seda. É lá que ela funciona até hoje. Cada passo dessa mudança está nos livros da estante logo abaixo.</p>
+  </div>
+  <blockquote class="citacao">
+    <p class="preenche">Em 1982, a diretora Maria Fernanda Schiavinatto tinha 33 anos de magistério, 28 deles dedicados à Dom Barreto.</p>
+    <footer>Correio Popular, 28 set. 1982</footer>
+  </blockquote>
+</section>
+
+<!-- LINHA DO TEMPO: estante de arquivo em 3D -->
+<section class="linha" id="linha">
+  <div class="linha-cab">
+    <p class="sobre">Linha do tempo</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">A estante do arquivo</h2>
+    <p class="dica">Clique numa caixa, arraste a estante ou use as setas. Clique na capa aberta para ler a ficha completa.</p>
+  </div>
+
+  <nav class="eras" id="eras" aria-label="Épocas">
+    <span class="eras-ind" id="erasInd" aria-hidden="true"></span>
+  </nav>
+
+  <div class="estante" id="estante" tabindex="0" aria-label="Estante da linha do tempo. Use as setas esquerda e direita para navegar e Enter para abrir.">
+    <div class="palco" id="palco"></div>
+    <button class="anel-abrir" id="anelAbrir" aria-label="Abrir ficha">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+
+  <div class="linha-toda" id="linhaToda" hidden></div>
+
+  <div class="legenda" aria-live="polite">
+    <button class="seta-est" id="estAnt" aria-label="Acontecimento anterior"><svg viewBox="0 0 20 10" aria-hidden="true"><path d="M5 1 1 5l4 4M1 5h18" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+    <div class="legenda-txt">
+      <p class="leg-num" id="legNum"></p>
+      <div class="mask leg-tit" id="legTit"></div>
+      <div class="mask leg-sub" id="legSub"></div>
+    </div>
+    <button class="seta-est" id="estProx" aria-label="Próximo acontecimento"><svg viewBox="0 0 20 10" aria-hidden="true"><path d="m15 1 4 4-4 4M19 5H1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+  </div>
+</section>
+
+<!-- DO CASULO AO TECIDO -->
+<section class="band creme ciclo" id="seda">
+  <div class="cab reveal">
+    <p class="sobre">A seda</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">Do casulo ao tecido</h2>
+    <p class="intro">Antes de ser escola, o prédio fazia parte de uma fábrica que transformava folhas de amoreira em tecido. Cada etapa abaixo acontecia dentro da Indústria de Seda Nacional.</p>
+  </div>
+  <div class="ciclo-trilho">
+    <svg class="ciclo-fio" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path id="cicloFio" d="M0 30C100 0 150 60 250 30S400 0 500 30 650 60 750 30 900 0 1000 30" fill="none" stroke="#b8924a" stroke-width="2.5" stroke-linecap="round" pathLength="1"/></svg>
+    <div class="viajante" id="viajante" aria-hidden="true"><svg viewBox="0 0 40 20"><g fill="#efe2c6" stroke="#8e7a5a" stroke-width="1.5"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="10" r="5.5"/><circle cx="25" cy="9.5" r="5.5"/><circle cx="33" cy="9.5" r="5"/></g><circle cx="35" cy="8" r="1.1" fill="#1d1b16"/></svg></div>
+    <ol class="etapas" id="etapas">
+      <li class="etapa">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path class="anel" d="M60 3a57 57 0 1 1 0 114a57 57 0 1 1 0-114" pathLength="1"/><ellipse cx="60" cy="108" rx="30" ry="4" fill="#1b3328" opacity=".12"/><path d="M60 108c-2-14 2-26-1-42" stroke="#5b4a2e" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M59 80C50 74 42 70 36 62M60 72c8-5 14-10 22-18M59 66c0-8-2-14 0-22" stroke="#5b4a2e" stroke-width="3.5" stroke-linecap="round" fill="none"/><g class="ani-folhas"><g transform="translate(36 52) rotate(-30) scale(1.25)"><path d="M0-12C8-12 13-5 12 2 11 9 4 12 0 14-4 12-11 9-12 2-13-5-8-12 0-12Z" fill="#3d6e55"/><path d="M0-9V12M0-2 6-6M0 3 7 0M0-2-6-6M0 3-7 0" stroke="#24463a" stroke-width=".8" opacity=".55" fill="none"/></g><g transform="translate(84 46) rotate(28) scale(1.3)"><path d="M0-12C8-12 13-5 12 2 11 9 4 12 0 14-4 12-11 9-12 2-13-5-8-12 0-12Z" fill="#4a7d62"/><path d="M0-9V12M0-2 6-6M0 3 7 0M0-2-6-6M0 3-7 0" stroke="#24463a" stroke-width=".8" opacity=".55" fill="none"/></g><g transform="translate(60 28) rotate(0) scale(1.35)"><path d="M0-12C8-12 13-5 12 2 11 9 4 12 0 14-4 12-11 9-12 2-13-5-8-12 0-12Z" fill="#3d6e55"/><path d="M0-9V12M0-2 6-6M0 3 7 0M0-2-6-6M0 3-7 0" stroke="#24463a" stroke-width=".8" opacity=".55" fill="none"/></g><g transform="translate(46 34) rotate(-12) scale(1.05)"><path d="M0-12C8-12 13-5 12 2 11 9 4 12 0 14-4 12-11 9-12 2-13-5-8-12 0-12Z" fill="#5a8d70"/><path d="M0-9V12M0-2 6-6M0 3 7 0M0-2-6-6M0 3-7 0" stroke="#24463a" stroke-width=".8" opacity=".55" fill="none"/></g><g transform="translate(74 30) rotate(16) scale(1.05)"><path d="M0-12C8-12 13-5 12 2 11 9 4 12 0 14-4 12-11 9-12 2-13-5-8-12 0-12Z" fill="#2f5a45"/><path d="M0-9V12M0-2 6-6M0 3 7 0M0-2-6-6M0 3-7 0" stroke="#24463a" stroke-width=".8" opacity=".55" fill="none"/></g></g><g class="amoras"><circle class="am am1" cx="44" cy="62" r="3.6"/><circle class="am am2" cx="77" cy="58" r="3.6"/><circle class="am am3" cx="65" cy="40" r="3.4"/><circle class="am am4" cx="52" cy="44" r="3.2"/></g><g class="folha-cai"><g transform="translate(0 0) rotate(20) scale(0.7)"><path d="M0-12C8-12 13-5 12 2 11 9 4 12 0 14-4 12-11 9-12 2-13-5-8-12 0-12Z" fill="#6a9a5b"/><path d="M0-9V12M0-2 6-6M0 3 7 0M0-2-6-6M0 3-7 0" stroke="#24463a" stroke-width=".8" opacity=".55" fill="none"/></g></g></svg>
+        <span class="etapa-n">1</span><h3>Amoreira</h3>
+        <p>As folhas da amoreira são o único alimento do bicho-da-seda. Por isso o CONDEPACC, conselho que protege o patrimônio de Campinas, pediu que as amoreiras da escola fossem preservadas.</p>
+      </li>
+      <li class="etapa">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path class="anel" d="M60 3a57 57 0 1 1 0 114a57 57 0 1 1 0-114" pathLength="1"/><g transform="translate(60 84) rotate(-8) scale(3.1 1.5)"><path d="M0-12C8-12 13-5 12 2 11 9 4 12 0 14-4 12-11 9-12 2-13-5-8-12 0-12Z" fill="#3d6e55"/><path d="M0-9V12" stroke="#24463a" stroke-width=".5" opacity=".6"/></g><circle class="mordida" cx="96" cy="74" r="7" fill="#f4ecdc"/><g class="lagarta" fill="#f1e6cc" stroke="#8e7a5a" stroke-width="1.6"><circle class="seg s1" cx="26" cy="74" r="7"/><circle class="seg s2" cx="38" cy="71" r="8.5"/><circle class="seg s3" cx="51" cy="69" r="9.5"/><circle class="seg s4" cx="64" cy="68" r="9.5"/><circle class="seg s5" cx="76" cy="68" r="8.5"/><g class="cabeca"><circle cx="87" cy="66" r="7.5"/><circle cx="90" cy="64" r="1.5" fill="#1d1b16" stroke="none"/><path d="M86 59c0-4-2-6-4-7M90 59c1-4 3-6 5-6" fill="none" stroke-width="1.2"/></g></g><g fill="#8e7a5a"><circle cx="38" cy="80" r="1.3"/><circle cx="51" cy="79" r="1.3"/><circle cx="64" cy="78" r="1.3"/><circle cx="76" cy="77" r="1.3"/></g></svg>
+        <span class="etapa-n">2</span><h3>Bicho-da-seda</h3>
+        <p>A lagarta come folhas de amoreira sem parar e cresce muito em poucas semanas, até estar pronta para tecer.</p>
+      </li>
+      <li class="etapa">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path class="anel" d="M60 3a57 57 0 1 1 0 114a57 57 0 1 1 0-114" pathLength="1"/><defs><linearGradient id="c3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf5e6"/><stop offset="1" stop-color="#e2c98f"/></linearGradient></defs><path d="M22 18c20 4 50 2 76-6" stroke="#5b4a2e" stroke-width="4" stroke-linecap="round" fill="none"/><g class="ani-casulo"><path d="M60 16v10" stroke="#b8924a" stroke-width="1.2"/><ellipse cx="60" cy="64" rx="26" ry="38" fill="url(#c3g)" stroke="#b8924a" stroke-width="1.6"/><path class="enrola" pathLength="1" d="M40 40c14 8 28 8 40-2M36 52c16 10 32 10 48-2M35 66c17 9 33 9 50-2M37 80c15 8 31 8 46-2M43 92c12 6 24 6 34-2M44 34c10 14 22 20 34 16M38 56c14 18 30 24 46 18" fill="none" stroke="#b8924a" stroke-width="1.1" stroke-linecap="round"/></g><g class="brilhos" fill="#e8c987"><path class="br b1" d="M92 44l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path class="br b2" d="M26 82l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"/><path class="br b3" d="M90 92l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2Z"/></g></svg>
+        <span class="etapa-n">3</span><h3>Casulo</h3>
+        <p>A lagarta solta uma substância que endurece no ar e vira fio. Cada casulo é feito de um único fio, que pode ter até 1.500 metros.</p>
+      </li>
+      <li class="etapa">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path class="anel" d="M60 3a57 57 0 1 1 0 114a57 57 0 1 1 0-114" pathLength="1"/><g class="vapor" fill="none" stroke="#b8924a" stroke-width="1.4" stroke-linecap="round" opacity=".5"><path class="vp v1" d="M22 64c-4-6 4-8 0-14"/><path class="vp v2" d="M32 62c-4-6 4-8 0-14"/></g><path d="M12 72h34l-4 22H16Z" fill="#8e4a30"/><path d="M12 72h34" stroke="#6b3220" stroke-width="3" stroke-linecap="round"/><path d="M15 76c4-2 8 2 12 0s8 2 12 0 4 0 4 0" stroke="#e8c987" stroke-width="1.2" fill="none" opacity=".6"/><ellipse cx="29" cy="71" rx="8" ry="5.5" fill="#f4ecdc" stroke="#b8924a" stroke-width="1.2"/><path class="fio-corre" d="M35 68C50 50 60 36 78 44" fill="none" stroke="#c9a35a" stroke-width="1.6" stroke-dasharray="4 3"/><g class="carretel"><rect x="64" y="26" width="44" height="8" rx="3" fill="#8e4a30"/><rect x="64" y="90" width="44" height="8" rx="3" fill="#8e4a30"/><rect x="72" y="34" width="28" height="56" fill="#e8c987"/><rect class="enrolado" x="72" y="34" width="28" height="56" fill="url(#c4p)"/><rect x="72" y="34" width="28" height="56" fill="url(#c4s)"/></g><defs><pattern id="c4p" width="28" height="5" patternUnits="userSpaceOnUse"><path d="M0 2.5h28" stroke="#b8924a" stroke-width="1.4"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="0 5" dur=".6s" repeatCount="indefinite"/></pattern><linearGradient id="c4s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs></svg>
+        <span class="etapa-n">4</span><h3>Fio</h3>
+        <p>Os casulos são cozidos para soltar o fio, que é enrolado em carretéis junto com fios de outros casulos e depois torcido.</p>
+      </li>
+      <li class="etapa">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path class="anel" d="M60 3a57 57 0 1 1 0 114a57 57 0 1 1 0-114" pathLength="1"/><defs><pattern id="c5p" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M5 0 10 5 5 10 0 5Z" fill="none" stroke="#e8c987" stroke-width=".7" opacity=".55"/></pattern><linearGradient id="c5b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ffe9c0" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="3.2s" repeatCount="indefinite"/></linearGradient><linearGradient id="c5f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a2e40"/><stop offset="1" stop-color="#5a1b29"/></linearGradient></defs><g class="pano"><path d="M20 30H100C102 52 96 72 104 98C80 92 50 104 26 96C32 72 18 52 20 30Z" fill="url(#c5f)"><animate attributeName="d" values="M20 30H100C102 52 96 72 104 98C80 92 50 104 26 96C32 72 18 52 20 30Z;M20 30H100C96 54 104 74 98 100C74 106 46 94 22 102C28 76 22 52 20 30Z;M20 30H100C102 52 96 72 104 98C80 92 50 104 26 96C32 72 18 52 20 30Z" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><path d="M20 30H100C102 52 96 72 104 98C80 92 50 104 26 96C32 72 18 52 20 30Z" fill="url(#c5p)"><animate attributeName="d" values="M20 30H100C102 52 96 72 104 98C80 92 50 104 26 96C32 72 18 52 20 30Z;M20 30H100C96 54 104 74 98 100C74 106 46 94 22 102C28 76 22 52 20 30Z;M20 30H100C102 52 96 72 104 98C80 92 50 104 26 96C32 72 18 52 20 30Z" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><path d="M20 30H100C102 52 96 72 104 98C80 92 50 104 26 96C32 72 18 52 20 30Z" fill="url(#c5b)"><animate attributeName="d" values="M20 30H100C102 52 96 72 104 98C80 92 50 104 26 96C32 72 18 52 20 30Z;M20 30H100C96 54 104 74 98 100C74 106 46 94 22 102C28 76 22 52 20 30Z;M20 30H100C102 52 96 72 104 98C80 92 50 104 26 96C32 72 18 52 20 30Z" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></g><path d="M14 28h92" stroke="#5b4a2e" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="28" r="4" fill="#b8924a"/><circle cx="106" cy="28" r="4" fill="#b8924a"/></svg>
+        <span class="etapa-n">5</span><h3>Tecido</h3>
+        <p>Na tecelagem, os fios viravam tecido. As máquinas da fábrica vinham da Itália.</p>
+      </li>
+    </ol>
+  </div>
+  <p class="ciclo-fonte">Fontes: Agência FAPESP (2018), sobre o ciclo do bicho-da-seda; CONDEPACC, Ata nº 387 (2010), sobre os setores da fábrica.</p>
+</section>
+
+<!-- PATRIMÔNIO -->
+<section class="band curvas-bg verde" id="patrimonio">
+  <div class="cab reveal">
+    <p class="sobre">O prédio e o patrimônio</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">Onde antes se criava o bicho-da-seda, hoje se cria futuro</h2>
+  </div>
+  <div class="pat-txt reveal">
+    <p>O prédio da escola era o Instituto de Sericultura, a parte da fábrica de seda dedicada à criação do bicho-da-seda. O restante do antigo complexo industrial foi dividido ao longo do tempo: hoje ele abriga, além da escola, o jornal Correio Popular e o almoxarifado central da Prefeitura.</p>
+    <p>Por ser um dos poucos registros que restaram dessa indústria em Campinas, o prédio foi protegido pelo CONDEPACC. Os quadros abaixo mostram exatamente o que não pode ser alterado.</p>
+  </div>
+  <h3 class="bento-tit reveal">O que o tombamento protege</h3>
+  <p class="mq-dica reveal">Clique em um quadro para ver a parte protegida na maquete. Arraste a maquete para girar.</p>
+  <div class="maquete-wrap reveal">
+    <div class="maquete" id="maquete" data-parte="geral" aria-hidden="true"><div class="mq-cena" id="mqCena"></div></div>
+    <p class="mq-legenda" id="mqLegenda" aria-live="polite"><b>Maquete do prédio</b><span>Uma representação simplificada do prédio tombado.</span></p>
+  </div>
+  <div class="bento">
+    <div data-parte="fachadas" class="bento-item b-grande reveal spot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36M10 42V18l14-10 14 10v24M18 42V30h12v12M15 22h4M29 22h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Implantação e fachadas</b><span>Volume, altura, caixilhos e esquadrias: o prédio precisa manter a mesma aparência vista da rua.</span></div>
+    <div data-parte="interiores" class="bento-item reveal spot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M12 40V14h24v26M12 22h24M24 14v26M30 30h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Interiores</b><span>Escadas, pisos frios e de madeira, portas, claraboias, colunas e paredes ornamentadas.</span></div>
+    <div data-parte="coberturas" class="bento-item reveal spot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24 24 8l20 16M10 20v20h28V20M18 40V28h12v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Coberturas</b><span>Telhados, tesouras e sistema de drenagem.</span></div>
+    <div data-parte="entorno" class="bento-item reveal spot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h36M10 38l6-28h16l6 28M24 10v28M14 24h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Entorno</b><span>Trecho da Rua 7 de Setembro, com calçamento original, e a quadra entre as avenidas Ipiranga, General Carneiro e Aquidabã.</span></div>
+    <div data-parte="amoreiras" class="bento-item b-verde reveal spot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V26M24 32l-8-6M24 28l8-6M24 26c-8 0-12-6-12-12 6 0 12 4 12 12Zm0 0c8 0 12-6 12-12-6 0-12 4-12 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Amoreiras</b><span>O conselho recomendou preservar as amoreiras, árvores cujas folhas alimentavam o bicho-da-seda.</span></div>
+  </div>
+  <p class="nota bento-nota">Processo de tombamento nº 006/09 · Ata CONDEPACC nº 387. A chaminé da antiga fábrica ganhou um estudo próprio, o processo nº 002/10.</p>
+  <div class="numeros">
+    <div class="num reveal"><strong data-conta="1000" data-pre="~">0</strong><span>operários trabalhavam na fábrica de seda</span></div>
+    <div class="num reveal"><strong data-conta="3">0</strong><span>instituições dividem hoje o antigo complexo da fábrica</span></div>
+    <div class="num reveal"><strong data-conta="52">0</strong><span>anos de uso do antigo prédio, na Av. da Saudade</span></div>
+  </div>
+</section>
+
+<!-- GLOSSÁRIO -->
+<section class="band bege glossario" id="glossario">
+  <div class="cab reveal">
+    <p class="sobre">Glossário</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">Palavras para entender esta história</h2>
+    <p class="intro">Doze palavras que aparecem nesta história. Escolha um tipo e clique nos cartões para descobrir o significado.</p>
+  </div>
+  <div class="glos-barra-topo">
+    <div class="glos-filtros" id="glosFiltros" role="group" aria-label="Tipos de palavra"></div>
+    <p class="glos-progresso"><span class="glos-trilho"><i id="glosBarra"></i></span>Descobertas: <b id="glosConta">0 de 12</b></p>
+  </div>
+  <div class="glos-grade" id="glosGrade"></div>
+</section>
+
+<!-- ACERVO / GALERIA -->
+<section class="band curvas-bg creme" id="acervo">
+  <div class="cab reveal">
+    <p class="sobre">Galeria e acervo</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">Recortes que contam a nossa história</h2>
+    <p class="intro">Reportagens do Dossiê 9, “Escola Estadual Dom Barreto”, do acervo do jornalista João Falchi Trinca no Centro de Memória da Unicamp, e fotografias antigas. Clique nos recortes para abrir o documento e nas fotos para ampliar.</p>
+  </div>
+  <div class="gaveta reveal" aria-hidden="true">
+    <span class="gaveta-placa"><small>Gaveta do arquivo</small><b>EE Dom Barreto <span class="sep">·</span> Campinas</b><em id="gavetaConta"></em></span>
+    <span class="gaveta-puxador"></span>
+  </div>
+  <div class="galeria" id="galeria" tabindex="0" aria-label="Galeria do acervo"></div>
+  <div class="gal-ctrl">
+    <button class="seta" id="galAnt" aria-label="Anterior">←</button>
+    <button class="seta" id="galProx" aria-label="Próximo">→</button>
+  </div>
+</section>
+
+<!-- PATRONO -->
+<section class="band curvas-bg verde patrono" id="patrono">
+  <div class="lampada" aria-hidden="true"><span class="lamp-e"></span><span class="lamp-d"></span><span class="lamp-luz"></span><span class="lamp-barra"></span></div>
+  <figure class="retrato reveal">
+    <img src="dom-barreto.jpg" alt="Retrato de Dom Francisco de Campos Barreto em vestes episcopais, com cruz peitoral" width="213" height="300">
+    <figcaption>Dom Francisco de Campos Barreto <span class="datas"><span class="sep">· </span>1877–1941</span></figcaption>
+  </figure>
+  <div class="patrono-txt">
+    <p class="sobre reveal">O patrono</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">Dom Francisco de Campos Barreto</h2>
+    <p class="reveal">Nasceu em 28 de março de 1877, no distrito de Sousas, em Campinas. Sua família descendia de Francisco Barreto Leme, fundador da cidade. Foi ordenado padre em 1900 e, em 1911, tornou-se bispo de Pelotas, no Rio Grande do Sul.</p>
+    <p class="reveal">Em 1920 voltou à cidade natal como segundo bispo de Campinas, cargo que ocupou até morrer, em 22 de agosto de 1941. Promoveu a maior reforma da Catedral, em 1923, fundou o Instituto das Missionárias de Jesus Crucificado e é lembrado pela imprensa da época como idealizador do ensino superior em Campinas.</p>
+    <p class="lema reveal">Seu lema episcopal era <em>Dominus regit me</em>, “O Senhor me conduz”.</p>
+    <figure class="estatua reveal">
+      <img src="estatua-dom-barreto.jpg" alt="Estátua de bronze de Dom Barreto sobre um pedestal de pedra, em uma praça arborizada de Campinas" width="500" height="753" loading="lazy">
+      <figcaption><b>A estátua do patrono em Campinas</b><small>Foto: enioprado (2010) · CC BY-SA 3.0 · Wikimedia Commons</small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- COMUNIDADE -->
+<section class="band creme" id="comunidade">
+  <div class="cab reveal">
+    <p class="sobre">Importância para a comunidade</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">Mais de cem anos formando Campinas</h2>
+  </div>
+  <figure class="foto-larga reveal">
+    <img src="alunos-hd.jpg" alt="Alunos e professores reunidos em frente à entrada da escola, com a bandeira do Brasil e uma faixa da E.E. Dom Barreto" width="1032" height="774" loading="lazy">
+    <figcaption>Alunos e educadores reunidos em frente à entrada principal da escola.</figcaption>
+  </figure>
+  <div class="com-grid">
+    <div class="com-card reveal spot"><strong data-conta="1862">0</strong><span>matrículas</span><p>Ensino Fundamental, Ensino Médio e <abbr title="Educação de Jovens e Adultos">EJA</abbr> (Educação de Jovens e Adultos), nos turnos da manhã, tarde e noite (Censo Escolar 2025).</p></div>
+    <div class="com-card reveal spot"><strong data-conta="81">0</strong><span>professores</span><p>Dados do Inep, o instituto federal de pesquisas educacionais, reunidos pelo portal QEdu.</p></div>
+    <div class="com-card reveal spot"><strong data-conta="100">0</strong><span>anos completados em 2025</span><p>Contando a partir da fundação, em 1925. A escola atravessou um século de mudanças em Campinas.</p></div>
+  </div>
+  <p class="com-txt preenche">Ao tombar o prédio, o CONDEPACC recomendou criar programação cultural e painéis na escola que contassem a história do edifício. Este site nasceu com esse mesmo propósito: fazer com que cada aluno saiba que estuda dentro de um capítulo da história de Campinas.</p>
+</section>
+
+<!-- QUIZ -->
+<section class="band curvas-bg verde quiz" id="quiz">
+  <div class="cab reveal">
+    <p class="sobre">Quiz</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">Você conhece a Dom Barreto?</h2>
+    <p class="intro">Cinco perguntas por partida, sorteadas de um banco de 22 sobre o que você leu neste site. Elas só se repetem depois que todas tiverem aparecido.</p>
+  </div>
+  <div class="quiz-caixa" id="quizCaixa" aria-live="polite"></div>
+</section>
+
+<!-- COMO CHEGAR -->
+<section class="band creme visite" id="visite">
+  <div class="visite-txt reveal">
+    <p class="sobre">Como chegar</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">Venha conhecer o prédio</h2>
+    <p>Escola Estadual Dom Barreto<br>Av. General Carneiro, 120 · Ponte Preta<br>Campinas, SP · CEP 13041-306</p>
+    <ul class="contatos" aria-label="Contatos da escola">
+      <li class="contato">
+        <div class="contato-link contato-duplo">
+          <span class="contato-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12 12 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg></span>
+          <span><small>Telefone · para ligar</small><b><a class="sublinha" href="tel:+551932366120">(19) 3236-6120</a> <span class="ou">ou</span> <a class="sublinha" href="tel:+551932368472">(19) 3236-8472</a></b></span>
+        </div>
+      </li>
+      <li class="contato">
+        <a class="contato-link contato-whats" href="https://wa.me/5519996399366" target="_blank" rel="noopener">
+          <span class="contato-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.3 18.6Z"/><path d="M9.2 8.8c.2 2.6 2.4 4.9 5 5.2l1-1.2-1.6-.9-.7.7a4 4 0 0 1-2.4-2.4l.7-.7-.9-1.6Z"/></svg></span>
+          <span><small>WhatsApp · só mensagens</small><b>(19) 99639-9366</b></span>
+          <span class="contato-seta" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li class="contato">
+        <a class="contato-link" href="mailto:e018797a@educacao.sp.gov.br">
+          <span class="contato-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+          <span><small>E-mail da escola</small><b class="email">e018797a@<wbr>educacao.sp.gov.br</b></span>
+        </a>
+        <button class="contato-copiar" type="button" data-copiar="e018797a@educacao.sp.gov.br" aria-label="Copiar o e-mail da escola">Copiar</button>
+      </li>
+      <li class="contato">
+        <a class="contato-link" href="https://www.instagram.com/escoladombarreto/" target="_blank" rel="noopener">
+          <span class="contato-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg></span>
+          <span><small>Instagram</small><b>@escoladombarreto</b></span>
+          <span class="contato-seta" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li class="contato">
+        <a class="contato-link" href="https://www.facebook.com/EEDomBarreto/" target="_blank" rel="noopener">
+          <span class="contato-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M14.5 8.5h-1.3c-1 0-1.7.7-1.7 1.7V20M9.5 12.5h5"/></svg></span>
+          <span><small>Facebook</small><b>E. E. Dom Barreto</b></span>
+          <span class="contato-seta" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ul>
+    <p class="contato-fonte">Telefone (19) 3236-6120 e e-mail: Secretaria da Educação de SP (Transparência Educação). Telefone (19) 3236-8472: listagem de escolas da Faculdade de Educação da Unicamp. WhatsApp e redes sociais: perfil oficial da escola no Instagram.</p>
+    <a class="btn ouro" href="https://www.google.com/maps/search/?api=1&amp;query=Escola+Estadual+Dom+Barreto+Av.+General+Carneiro+120+Campinas" target="_blank" rel="noopener">Abrir no mapa ↗</a>
+  </div>
+  <div class="mapa reveal" id="mapa">
+    <svg class="mapa-svg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="mapaTit mapaDesc">
+      <title id="mapaTit">Mapa da região da EE Dom Barreto</title>
+      <desc id="mapaDesc">Mapa desenhado com as ruas ao redor da escola, a Via Expressa Waldemar Pascoal, a Avenida da Saudade, a linha férrea e o Estádio Moisés Lucarelli. A escola está marcada no centro.</desc>
+      <defs>
+        <clipPath id="mpCorte"><rect width="900" height="600"/></clipPath>
+        <pattern id="mpPapel" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18L18 0" stroke="#d9c9a4" stroke-width=".6" opacity=".5"/></pattern>
+        <radialGradient id="mpVinheta" cx="49%" cy="50%" r="70%"><stop offset=".55" stop-color="#1b3328" stop-opacity="0"/><stop offset="1" stop-color="#1b3328" stop-opacity=".28"/></radialGradient>
+        <mask id="mpRevela"><circle class="mp-revela" cx="441" cy="301" r="1100" fill="#fff"/></mask>
+        <path id="mpWaldemar" d="M357 362L391 312L399 298L412 261L417 240L421 213L421 160"/>
+        <path id="mpSaudade" d="M596 350L672 509L690 532"/>
+        <path id="mpGlicerio" d="M528 2L605 177"/>
+        <path id="mpTrilho" d="M560 222L700 226L760 248"/>
+      </defs>
+      <g clip-path="url(#mpCorte)">
+        <rect width="900" height="600" fill="#efe4cb"/>
+        <rect width="900" height="600" fill="url(#mpPapel)"/>
+        <g mask="url(#mpRevela)">
+          <path class="mp-verde" d="M803 210.5L828.5 235.5L869 194.5L843.5 169.5L803 210.5ZM517 -34.5L546 -45.5L578.5 25.5L550 38L517 -34.5ZM110.5 50.5L145.5 60.5L145 64L149 68.5L139 94.5L101 83L110.5 50.5ZM762 236L775.5 226L779.5 227.5L780.5 233.5L784.5 241L784.5 243.5L782.5 245L779 244.5L762 240.5L760.5 239L762 236ZM365.5 236L374 208.5L389.5 243.5L365.5 236ZM876.5 118L897.5 111L898 116L897.5 120L894.5 122L891 122L876.5 118ZM843.5 132.5L857 128.5L869.5 127.5L883.5 129L901 131.5L907 134.5L908 138L907.5 141.5L902.5 150L900 154L897.5 155L894.5 154.5L890 151.5L883 146.5L877 143L866.5 139.5L859 138.5L848 140.5L843.5 132.5ZM575.5 209.5L581.5 222L551.5 221L550.5 219L575.5 209.5ZM642.5 224L648 224L653 222L657 218.5L659.5 213.5L660.5 208.5L659.5 203L656.5 198.5L652.5 195L647.5 193L642 193L637.5 194.5L633.5 197.5L630.5 201L629 205.5L629 210.5L630.5 215L633 219L637.5 222.5L642.5 224ZM599 352L652.5 327.5L650 317.5L647 309L591 334L599 352ZM-21 448.5L30 465L23 488.5L-30 472L-21 448.5ZM192 371.5L188 362L191 353L199 347.5L207 346.5L215.5 350.5L222 355L228 364.5L234 372.5L236.5 374.5L242.5 385.5L244.5 393.5L242.5 402.5L236.5 407.5L230 408L223 406.5L210 394L192 371.5Z"/>
+          <path class="mp-estadio" d="M837 249.5L846.5 243L857 234L870 221L881 207.5L887 196L889 186.5L888.5 174L883.5 163L876.5 156L864.5 151L855 149.5L845 151.5L835 156L825.5 162.5L814 171.5L803 183L793 197.5L787.5 207L785 218.5L785.5 229L788.5 238L795.5 246.5L804.5 251.5L815 254.5L827.5 253.5L837 249.5Z"/>
+          <path class="mp-outras" d="M392.5 14L410.5 53.5L445 40L426.5 1L392.5 14ZM779 -17.5L816.5 -28.5L845.5 23L844.5 27.5L809.5 39L788 -1.5L779 -17.5ZM69.5 40.5L76 18.5L112.5 30L106.5 52L69.5 40.5Z"/>
+          <g class="mp-ruas">
+            <path class="c3" d="M815 -34L849 28M854 -43L847 5L850 19L849 28M721 77L685 13M808 138L767 58M421 -129L472 -19L507 59M520 86L551 150M855 240L923 274L940 279M803 255L812 257L827 256L844 249L868 227L886 205L894 184L894 169L888 157L881 151L868 144M844 249L822 284M822 284L830 303L864 359L916 424M839 317L1123 454L1151 477L1188 496M894 169L904 168M148 462L138 460L129 453L125 443L123 426L124 411L128 396L133 388L141 381M342 -94L429 95M71 170L76 166L98 88M337 116L307 222M194 188L396 248M44 163L53 132M-19 129L26 126L39 128L132 156L179 184M26 -1L11 52L10 61L12 77L11 86L7 94L-3 108L-21 126M91 298L58 404M612 385L536 421M808 326L796 332M253 436L241 341L243 325L256 281M-172 490L-115 465L-92 460L-79 460L34 497M3 486L-13 542L-12 544L1 549L14 552L17 551L34 497M516 461L504 500M454 212L518 348M300 464L306 444L327 431L396 469L464 490L542 511M382 522L344 587M760 259L751 267L742 265L732 267L702 286M868 410L780 453M743 444L737 438L721 404L722 402L726 397L749 388M887 442L912 484L917 500L920 579M917 500L859 535M841 391L767 425M675 513L662 615L662 624L669 644M843 508L859 535L915 585M801 633L850 577M820 366L754 397M796 332L804 346L841 391L857 416M906 471L800 533M727 496L742 483L778 448M301 666L262 643L256 637L257 628L271 602L276 588L276 568L271 538M66 748L104 707L115 685L125 660L149 567M211 681L224 636L220 610L228 574L226 546M138 533L132 511L131 489M273 548L344 587L423 632M263 499L433 596M276 588L394 653M322 348L336 304M241 334L314 375M371 192L396 248L377 317M339 352L243 325M47 502L51 503L54 510L52 548L35 611L11 686L6 695L-7 710L-24 718L-47 719L-71 712M-15 135L-5 146L0 148L71 170M439 259L481 272M657 194L649 173M781 221L754 241M713 213L777 188M58 404L48 435M605 611L710 553M645 64L699 39M721 77L764 156M366 73L353 77M115 25L98 88M533 387L597 351M151 168L139 205M241 128L232 160M237 16L225 60M374 199L362 238M371 192L404 178L410 185M686 423L641 445M538 314L570 299M803 374L816 402M670 431L683 451L689 458M670 550L692 537M767 345L760 322L763 317L778 308M468 242L443 234M868 144L860 143L849 146L822 161L802 180L789 198M138 533L124 529L117 535M518 348L515 353L510 355M578 208L552 217L550 219L549 224M611 210L608 214L585 223M647 167L622 178M551 150L585 225M905 151L898 157L888 157M894 184L907 184M789 198L782 200M798 561L836 593M148 546L138 533M117 535L89 637L71 679L52 713L52 724L66 748M665 245L663 246L664 250L666 252L688 250M735 360L796 332M162 553L181 555L271 538M91 295L132 156M600 180L611 210M290 410L247 387M363 400L385 367M160 67L152 66L141 99M418 649L445 558M149 567L162 553M149 567L148 546M149 101L168 41M162 553L148 546M385 367L425 378M411 56L492 24M385 367L413 327M409 429L363 400M34 497L47 502M212 120L259 134M259 134L358 163M275 287L285 253M241 276L257 217M333 130L282 114M524 359L518 348M218 82L225 60M849 28L891 110M216 454L226 546M212 414L211 421L214 447M255 449L259 482L271 538M91 295L91 298M366 73L411 56M688 250L684 247L665 245M702 286L688 250M322 348L307 393M358 163L325 89L277 74M813 260L818 269L822 284M483 573L504 500M483 573L479 580M149 101L132 156M53 132L70 80M73 13L-29 -16M659 343L675 335L678 335L680 340M358 163L371 192"/><path class="c2" d="M165 254L377 317M473 204L476 199L448 134M1166 -66L1125 -51L1024 -10L953 24L868 20L860 22L849 28M658 195L808 138L843 127L850 122M633 36L697 180L723 231M512 -35L322 40M721 -3L754 63M534 -178L621 13M723 231L745 239L775 246L803 255M439 335L402 450L385 514M467 77L432 -2L379 -110M218 270L277 74M73 13L55 76M535 410L425 378M822 552L813 525L799 495M798 561L722 649M675 513L705 495L716 494L727 496L762 529M672 509L578 553M578 553L540 482M181 555L183 582L181 614L177 640L170 666L161 691L113 764M477 449L505 354M445 558L446 552M409 429L516 461L525 459L539 454M533 386L539 454L546 606M377 317L411 327M413 327L510 355M442 109L391 127M529 51L467 77M378 98L306 -54M850 122L772 -22M887 442L860 454L797 490L776 512M661 677L680 633L688 620L766 532M892 440L896 438M544 238L551 255M896 438L912 429M813 260L963 333M721 77L625 120L511 167M98 88L149 101L212 120M277 74L225 60M115 25L73 13M55 76L98 88M908 128L900 114L900 106M783 208L782 200L764 156M803 255L813 260M448 134L452 125L467 110L482 103M539 454L668 393M507 214L535 224L539 228L544 238M467 77L465 83L385 110M583 29L548 -49M803 255L788 241L783 233L781 221M551 255L588 334M781 221L783 208M588 334L528 362L526 367M511 167L482 103M482 103L553 70M702 286L655 305M735 360L702 286M799 495L888 443M799 495L735 360M893 109L900 106M891 109L850 122M843 127L861 125L891 110M861 125L885 126L905 131M668 393L735 360M908 128L870 120M621 645L578 553M267 8L273 1L273 -6M901 117L895 124M892 440L887 442M888 443L892 440M533 386L533 374L528 362L524 359M522 365L530 372L533 386M510 355L522 365M524 359L510 355M411 327L413 327M891 110L893 109M891 109L893 109M385 514L382 522M870 120L859 120M766 532L798 561M204 117L213 114M849 28L767 58L721 77M-55 42L55 76M181 555L171 472L175 463M726 567L689 608L677 625L656 674M225 60L221 58M215 57L168 41L115 25M221 58L215 57M780 515L799 495M776 512L762 529M762 529L766 532M762 529L726 567M766 532L780 515M446 552L477 449M512 358L520 361L524 359"/><path class="c1" d="M594 52L583 29M530 207L511 167M460 188L452 186L443 180M411 154L396 137L391 127M656 -3L644 6L615 23L610 28M529 51L526 56M455 108L489 91L536 75M536 75L553 70M536 75L545 68L547 62L544 55L535 49M61 599L69 580L78 566L119 526L125 514L135 479L143 471L151 467M100 445L94 468M98 469L105 447M114 417L117 414L128 389L135 383L141 381M181 230L180 219M105 447L114 417M169 458L141 463M141 463L124 465L115 464L90 456M61 599L98 469M165 241L147 273M114 417L137 340L150 305M143 286L142 294M507 214L600 180M649 306L588 334M588 334L672 509L680 522L696 541L726 567M100 546L108 546L112 550M249 447L293 470L445 558M169 390L163 386L160 378L150 305M39 452L49 456L77 458L103 465M149 -45L163 -28L171 -21L183 -16L267 8L307 34L320 45L339 66L400 150L412 163M229 28L239 -3L247 -13M626 224L633 240M223 28L215 57M226 -12L229 -7L229 6L223 28M603 37L832 -64L845 -74L857 -92M437 184L477 206L507 214M605 31L537 60M539 64L603 37M412 163L437 184M443 180L426 168L411 154M537 60L470 91L448 104M409 151L405 138L406 134L411 129L415 128L421 132L423 135L424 147M849 -94L840 -79L817 -62L605 31M538 609L446 552M297 462L278 454L273 459M292 457L293 448L295 438L312 423M641 191L649 191L658 195M70 444L25 424L-27 405L-143 356L-276 304M94 468L33 672M605 177L626 224M526 56L461 91L448 104M649 226L538 223M848 -92L840 -84L824 -76L759 -48L707 -28L621 13L583 29M141 463L100 454M553 70L594 52M583 29L529 51M391 127L378 98M103 465L122 469L151 467L275 440M594 52L721 -3L772 -22L823 -36L830 -44L837 -67M649 173L594 52M213 114L221 58M59 551L37 602M606 36L611 36L653 24L660 24M103 465L116 473L123 487L124 495L117 519L114 524L108 527L100 528L95 526L89 520L88 504M312 423L339 398L378 353L390 336L409 302L424 262L427 246L432 206L431 166L433 148L439 130L455 108M305 417L289 428L268 437M641 191L648 184L649 173M609 185L620 193L634 194M376 97L369 99L367 105M448 104L442 109M442 109L428 132L424 147L421 167L421 213L417 240L412 261L399 298L391 312L357 362L320 405L305 417M455 108L484 89L539 64M451 -150L512 -35L605 177M150 382L157 378L160 372M268 437L249 435L241 433L169 390M153 293L172 243L181 230L209 136L213 114M460 188L459 192L461 197M581 57L587 50L587 47L584 38L575 33M39 452L49 459L60 471L66 484L67 496L62 533M45 461L43 473L60 510L62 533M62 533L54 590L46 628M655 328L651 310L647 306M655 305L645 260L638 239M632 222L628 206L630 200L634 194M638 239L632 222M633 240L641 262L649 306M658 195L661 200L663 212L661 218L657 222L649 226M511 167L460 188M557 40L550 52M890 612L780 515M668 393L655 328L655 305M49 455L45 461M90 456L65 448L55 450L49 455M-117 368L-120 364L-120 360L-118 352L-113 347L-24 293L-1 291L91 298M-137 379L39 452M135 301L136 304L117 371L107 399L97 418L83 438L79 441L70 444M140 307L121 372M100 454L70 444M302 476L306 468M538 223L534 219L530 207M322 40L304 26L283 -1M378 98L359 85L345 66L322 40M142 294L142 300M142 300L140 307M141 381L150 382L156 384L161 390L162 399M162 399L169 458M634 194L641 191M91 298L137 301L153 293M169 390L165 392L162 399M150 305L153 293M655 305L649 306M41 669L61 599M275 440L268 437M275 440L296 432L312 423M268 437L169 458M121 372L100 445M600 180L605 177M726 567L843 670M215 57L212 61L199 116L181 178L161 239L150 263L143 286M221 58L229 28M780 515L776 512M776 512L742 483L703 446L686 423L668 393M445 558L534 617M446 552L306 468L297 462L275 440"/>
+            <path class="v3" d="M815 -34L849 28M854 -43L847 5L850 19L849 28M721 77L685 13M808 138L767 58M421 -129L472 -19L507 59M520 86L551 150M855 240L923 274L940 279M803 255L812 257L827 256L844 249L868 227L886 205L894 184L894 169L888 157L881 151L868 144M844 249L822 284M822 284L830 303L864 359L916 424M839 317L1123 454L1151 477L1188 496M894 169L904 168M148 462L138 460L129 453L125 443L123 426L124 411L128 396L133 388L141 381M342 -94L429 95M71 170L76 166L98 88M337 116L307 222M194 188L396 248M44 163L53 132M-19 129L26 126L39 128L132 156L179 184M26 -1L11 52L10 61L12 77L11 86L7 94L-3 108L-21 126M91 298L58 404M612 385L536 421M808 326L796 332M253 436L241 341L243 325L256 281M-172 490L-115 465L-92 460L-79 460L34 497M3 486L-13 542L-12 544L1 549L14 552L17 551L34 497M516 461L504 500M454 212L518 348M300 464L306 444L327 431L396 469L464 490L542 511M382 522L344 587M760 259L751 267L742 265L732 267L702 286M868 410L780 453M743 444L737 438L721 404L722 402L726 397L749 388M887 442L912 484L917 500L920 579M917 500L859 535M841 391L767 425M675 513L662 615L662 624L669 644M843 508L859 535L915 585M801 633L850 577M820 366L754 397M796 332L804 346L841 391L857 416M906 471L800 533M727 496L742 483L778 448M301 666L262 643L256 637L257 628L271 602L276 588L276 568L271 538M66 748L104 707L115 685L125 660L149 567M211 681L224 636L220 610L228 574L226 546M138 533L132 511L131 489M273 548L344 587L423 632M263 499L433 596M276 588L394 653M322 348L336 304M241 334L314 375M371 192L396 248L377 317M339 352L243 325M47 502L51 503L54 510L52 548L35 611L11 686L6 695L-7 710L-24 718L-47 719L-71 712M-15 135L-5 146L0 148L71 170M439 259L481 272M657 194L649 173M781 221L754 241M713 213L777 188M58 404L48 435M605 611L710 553M645 64L699 39M721 77L764 156M366 73L353 77M115 25L98 88M533 387L597 351M151 168L139 205M241 128L232 160M237 16L225 60M374 199L362 238M371 192L404 178L410 185M686 423L641 445M538 314L570 299M803 374L816 402M670 431L683 451L689 458M670 550L692 537M767 345L760 322L763 317L778 308M468 242L443 234M868 144L860 143L849 146L822 161L802 180L789 198M138 533L124 529L117 535M518 348L515 353L510 355M578 208L552 217L550 219L549 224M611 210L608 214L585 223M647 167L622 178M551 150L585 225M905 151L898 157L888 157M894 184L907 184M789 198L782 200M798 561L836 593M148 546L138 533M117 535L89 637L71 679L52 713L52 724L66 748M665 245L663 246L664 250L666 252L688 250M735 360L796 332M162 553L181 555L271 538M91 295L132 156M600 180L611 210M290 410L247 387M363 400L385 367M160 67L152 66L141 99M418 649L445 558M149 567L162 553M149 567L148 546M149 101L168 41M162 553L148 546M385 367L425 378M411 56L492 24M385 367L413 327M409 429L363 400M34 497L47 502M212 120L259 134M259 134L358 163M275 287L285 253M241 276L257 217M333 130L282 114M524 359L518 348M218 82L225 60M849 28L891 110M216 454L226 546M212 414L211 421L214 447M255 449L259 482L271 538M91 295L91 298M366 73L411 56M688 250L684 247L665 245M702 286L688 250M322 348L307 393M358 163L325 89L277 74M813 260L818 269L822 284M483 573L504 500M483 573L479 580M149 101L132 156M53 132L70 80M73 13L-29 -16M659 343L675 335L678 335L680 340M358 163L371 192"/><path class="v2" d="M165 254L377 317M473 204L476 199L448 134M1166 -66L1125 -51L1024 -10L953 24L868 20L860 22L849 28M658 195L808 138L843 127L850 122M633 36L697 180L723 231M512 -35L322 40M721 -3L754 63M534 -178L621 13M723 231L745 239L775 246L803 255M439 335L402 450L385 514M467 77L432 -2L379 -110M218 270L277 74M73 13L55 76M535 410L425 378M822 552L813 525L799 495M798 561L722 649M675 513L705 495L716 494L727 496L762 529M672 509L578 553M578 553L540 482M181 555L183 582L181 614L177 640L170 666L161 691L113 764M477 449L505 354M445 558L446 552M409 429L516 461L525 459L539 454M533 386L539 454L546 606M377 317L411 327M413 327L510 355M442 109L391 127M529 51L467 77M378 98L306 -54M850 122L772 -22M887 442L860 454L797 490L776 512M661 677L680 633L688 620L766 532M892 440L896 438M544 238L551 255M896 438L912 429M813 260L963 333M721 77L625 120L511 167M98 88L149 101L212 120M277 74L225 60M115 25L73 13M55 76L98 88M908 128L900 114L900 106M783 208L782 200L764 156M803 255L813 260M448 134L452 125L467 110L482 103M539 454L668 393M507 214L535 224L539 228L544 238M467 77L465 83L385 110M583 29L548 -49M803 255L788 241L783 233L781 221M551 255L588 334M781 221L783 208M588 334L528 362L526 367M511 167L482 103M482 103L553 70M702 286L655 305M735 360L702 286M799 495L888 443M799 495L735 360M893 109L900 106M891 109L850 122M843 127L861 125L891 110M861 125L885 126L905 131M668 393L735 360M908 128L870 120M621 645L578 553M267 8L273 1L273 -6M901 117L895 124M892 440L887 442M888 443L892 440M533 386L533 374L528 362L524 359M522 365L530 372L533 386M510 355L522 365M524 359L510 355M411 327L413 327M891 110L893 109M891 109L893 109M385 514L382 522M870 120L859 120M766 532L798 561M204 117L213 114M849 28L767 58L721 77M-55 42L55 76M181 555L171 472L175 463M726 567L689 608L677 625L656 674M225 60L221 58M215 57L168 41L115 25M221 58L215 57M780 515L799 495M776 512L762 529M762 529L766 532M762 529L726 567M766 532L780 515M446 552L477 449M512 358L520 361L524 359"/><path class="v1" d="M594 52L583 29M530 207L511 167M460 188L452 186L443 180M411 154L396 137L391 127M656 -3L644 6L615 23L610 28M529 51L526 56M455 108L489 91L536 75M536 75L553 70M536 75L545 68L547 62L544 55L535 49M61 599L69 580L78 566L119 526L125 514L135 479L143 471L151 467M100 445L94 468M98 469L105 447M114 417L117 414L128 389L135 383L141 381M181 230L180 219M105 447L114 417M169 458L141 463M141 463L124 465L115 464L90 456M61 599L98 469M165 241L147 273M114 417L137 340L150 305M143 286L142 294M507 214L600 180M649 306L588 334M588 334L672 509L680 522L696 541L726 567M100 546L108 546L112 550M249 447L293 470L445 558M169 390L163 386L160 378L150 305M39 452L49 456L77 458L103 465M149 -45L163 -28L171 -21L183 -16L267 8L307 34L320 45L339 66L400 150L412 163M229 28L239 -3L247 -13M626 224L633 240M223 28L215 57M226 -12L229 -7L229 6L223 28M603 37L832 -64L845 -74L857 -92M437 184L477 206L507 214M605 31L537 60M539 64L603 37M412 163L437 184M443 180L426 168L411 154M537 60L470 91L448 104M409 151L405 138L406 134L411 129L415 128L421 132L423 135L424 147M849 -94L840 -79L817 -62L605 31M538 609L446 552M297 462L278 454L273 459M292 457L293 448L295 438L312 423M641 191L649 191L658 195M70 444L25 424L-27 405L-143 356L-276 304M94 468L33 672M605 177L626 224M526 56L461 91L448 104M649 226L538 223M848 -92L840 -84L824 -76L759 -48L707 -28L621 13L583 29M141 463L100 454M553 70L594 52M583 29L529 51M391 127L378 98M103 465L122 469L151 467L275 440M594 52L721 -3L772 -22L823 -36L830 -44L837 -67M649 173L594 52M213 114L221 58M59 551L37 602M606 36L611 36L653 24L660 24M103 465L116 473L123 487L124 495L117 519L114 524L108 527L100 528L95 526L89 520L88 504M312 423L339 398L378 353L390 336L409 302L424 262L427 246L432 206L431 166L433 148L439 130L455 108M305 417L289 428L268 437M641 191L648 184L649 173M609 185L620 193L634 194M376 97L369 99L367 105M448 104L442 109M442 109L428 132L424 147L421 167L421 213L417 240L412 261L399 298L391 312L357 362L320 405L305 417M455 108L484 89L539 64M451 -150L512 -35L605 177M150 382L157 378L160 372M268 437L249 435L241 433L169 390M153 293L172 243L181 230L209 136L213 114M460 188L459 192L461 197M581 57L587 50L587 47L584 38L575 33M39 452L49 459L60 471L66 484L67 496L62 533M45 461L43 473L60 510L62 533M62 533L54 590L46 628M655 328L651 310L647 306M655 305L645 260L638 239M632 222L628 206L630 200L634 194M638 239L632 222M633 240L641 262L649 306M658 195L661 200L663 212L661 218L657 222L649 226M511 167L460 188M557 40L550 52M890 612L780 515M668 393L655 328L655 305M49 455L45 461M90 456L65 448L55 450L49 455M-117 368L-120 364L-120 360L-118 352L-113 347L-24 293L-1 291L91 298M-137 379L39 452M135 301L136 304L117 371L107 399L97 418L83 438L79 441L70 444M140 307L121 372M100 454L70 444M302 476L306 468M538 223L534 219L530 207M322 40L304 26L283 -1M378 98L359 85L345 66L322 40M142 294L142 300M142 300L140 307M141 381L150 382L156 384L161 390L162 399M162 399L169 458M634 194L641 191M91 298L137 301L153 293M169 390L165 392L162 399M150 305L153 293M655 305L649 306M41 669L61 599M275 440L268 437M275 440L296 432L312 423M268 437L169 458M121 372L100 445M600 180L605 177M726 567L843 670M215 57L212 61L199 116L181 178L161 239L150 263L143 286M221 58L229 28M780 515L776 512M776 512L742 483L703 446L686 423L668 393M445 558L534 617M446 552L306 468L297 462L275 440"/>
+          </g>
+          <path class="mp-trilho-base" d="M434 193L409 173M544 232L537 231M537 231L509 226L480 217L449 202L434 193M197 8L60 -33L-14 -58L-55 -74L-68 -77L-167 -89M253 16L216 5L180 -2M223 3L158 -19L36 -54M223 3L261 16L274 22L304 41L336 75L378 135L409 173M409 169L436 191M535 229L544 230M436 191L473 213L511 225L535 229M213 -2L266 16L289 29L304 39L340 77L386 144L409 169M544 230L584 232L648 231L680 233L706 236L749 250L765 259L798 285L811 299L856 360L894 418L915 456L925 478L930 499L941 587L946 611L960 646L975 670L1003 698L1036 722"/><path class="mp-trilho" d="M434 193L409 173M544 232L537 231M537 231L509 226L480 217L449 202L434 193M197 8L60 -33L-14 -58L-55 -74L-68 -77L-167 -89M253 16L216 5L180 -2M223 3L158 -19L36 -54M223 3L261 16L274 22L304 41L336 75L378 135L409 173M409 169L436 191M535 229L544 230M436 191L473 213L511 225L535 229M213 -2L266 16L289 29L304 39L340 77L386 144L409 169M544 230L584 232L648 231L680 233L706 236L749 250L765 259L798 285L811 299L856 360L894 418L915 456L925 478L930 499L941 587L946 611L960 646L975 670L1003 698L1036 722"/>
+          <g class="mp-rotulos">
+            <text><textPath href="#mpWaldemar" startOffset="4%">Via Expressa Waldemar Pascoal</textPath></text>
+            <text><textPath href="#mpSaudade" startOffset="8%">Avenida da Saudade</textPath></text>
+            <text><textPath href="#mpGlicerio" startOffset="6%">Av. Francisco Glicério</textPath></text>
+            <text class="mp-r-trilho"><textPath href="#mpTrilho" startOffset="6%">linha férrea</textPath></text>
+            <text class="mp-r-lugar" x="836" y="200" text-anchor="middle">Estádio</text>
+            <text class="mp-r-lugar" x="836" y="216" text-anchor="middle">Moisés Lucarelli</text>
+          </g>
+        </g>
+        <rect width="900" height="600" fill="url(#mpVinheta)" pointer-events="none"/>
+        <g class="mp-escola">
+          <circle class="mp-onda o1" cx="441" cy="301" r="26"/><circle class="mp-onda o2" cx="441" cy="301" r="26"/>
+          <path class="mp-predio" d="M414 321.5L433.5 268L464.5 276.5L461.5 290L468.5 292L455.5 334.5L414 321.5Z"/>
+          <g class="mp-pino"><path d="M449 276C449 276 423 252 423 233a26 26 0 1 1 52 0C475 252 449 276 449 276Z"/><circle cx="449" cy="233" r="9"/></g>
+          <g class="mp-placa" transform="translate(486 206)">
+            <rect width="168" height="52" rx="10"/>
+            <text x="14" y="22">EE Dom Barreto</text>
+            <text class="sub" x="14" y="39">antigo Instituto de Sericultura</text>
+          </g>
+        </g>
+        <g class="mp-rosa" transform="translate(842 62)">
+          <circle r="30"/><path d="M0-25L6 0L0 25L-6 0Z"/><path class="n" d="M0-25L6 0L-6 0Z"/><text y="-36" text-anchor="middle">N</text>
+        </g>
+        <g class="mp-escala" transform="translate(28 560)">
+          <path d="M0 0h103"/><path d="M0-5v10M103-5v10M51-3v6"/><text x="111" y="4">200 m</text>
+        </g>
+      </g>
+    </svg>
+    <p class="mapa-credito">Mapa desenhado com dados do <a href="https://www.openstreetmap.org/way/228934654" target="_blank" rel="noopener">OpenStreetMap</a> · © colaboradores do OSM (ODbL)</p>
+  </div>
+</section>
+
+<!-- FONTES -->
+<section class="band fontes" id="fontes">
+  <div class="cab reveal">
+    <p class="sobre">Fontes e referências</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">De onde vêm estas informações</h2>
+  </div>
+  <div class="fontes-grade" id="refs"><span class="fontes-luz" id="fontesLuz" aria-hidden="true"></span></div>
+</section>
+
+<section class="band verde sobre-projeto" id="sobre">
+  <div class="cab reveal">
+    <p class="sobre">Sobre o projeto</p>
+    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+    <h2 class="dividir">Como este memorial foi feito</h2>
+    <p class="intro">O Memorial Histórico Digital da EE Dom Barreto é um projeto de extensão universitária. A proposta é levar a história do prédio tombado para dentro e para fora da escola, de um jeito que qualquer pessoa possa explorar.</p>
+  </div>
+  <div class="sp-grade">
+    <dl class="sp-ficha reveal">
+      <div><dt>Autor</dt><dd>Gabriel de Oliveira Cabreira Sanches</dd></div>
+      <div><dt>Curso</dt><dd>Sistemas de Informação</dd></div>
+      <div><dt>Instituição</dt><dd>Anhanguera · Campinas</dd></div>
+      <div><dt>Tipo</dt><dd>Projeto de extensão</dd></div>
+      <div><dt>Ano</dt><dd>2026</dd></div>
+    </dl>
+    <div class="sp-bloco reveal">
+      <h3>Objetivos</h3>
+      <ul class="sp-objetivos">
+        <li><b>Preservar a memória</b>, reunindo, em um só lugar, documentos e fontes confiáveis sobre a escola e o prédio.</li>
+        <li><b>Ensinar dentro do patrimônio</b>, oferecendo à escola um material para aulas, visitas e eventos.</li>
+        <li><b>Aproximar a comunidade</b>, para que alunos, famílias e ex-alunos conheçam a história do lugar onde estudam.</li>
+      </ul>
+    </div>
+    <div class="sp-bloco reveal">
+      <h3>Como a pesquisa foi feita</h3>
+      <ol class="sp-passos">
+        <li><b>Fontes públicas.</b> Centro de Memória da Unicamp, atas do CONDEPACC, Agência FAPESP, Inep e Secretaria da Educação de SP.</li>
+        <li><b>Checagem.</b> Nenhuma informação sem origem: cada dado tem sua referência listada na seção de fontes.</li>
+        <li><b>Imagens.</b> Fotos de acervos públicos com autor e licença, fotos reunidas para o projeto e ilustrações desenhadas em código.</li>
+        <li><b>Testes.</b> O site foi conferido no computador e no celular, com verificações automáticas de erros e repetições.</li>
+      </ol>
+    </div>
+    <div class="sp-bloco reveal">
+      <h3>Tecnologias</h3>
+      <ul class="sp-chips">
+        <li>HTML5</li><li>CSS3</li><li>JavaScript puro, sem frameworks</li><li>SVG e CSS 3D</li><li>Python para checagens automáticas</li><li>Síntese de voz no audioguia</li>
+      </ul>
+      <h3 class="sp-h3b">Feito para todos</h3>
+      <ul class="sp-chips claro">
+        <li>Modo calmo</li><li>Audioguia</li><li>Uso pelo teclado</li><li>Celular e computador</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<!-- Ficha que nasce da capa -->
+<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fichaTit">
+  <button class="ficha-fechar" id="fichaFechar">Fechar ficha ×</button>
+  <h3 class="sr" id="fichaTit"></h3>
+  <div class="ficha-palco">
+    <div class="ficha-capa" id="fichaCapa"></div>
+  </div>
+  <div class="ficha-rodape">
+    <div class="m"><div class="ficha-nav"><button id="fichaAnt">← Anterior</button><button id="fichaProx">Próximo →</button></div></div>
+  </div>
+</div>
+
+
+<footer class="rodape">
+  <div class="rodape-cols">
+    <div>
+      <strong>Escola Estadual Dom Barreto</strong>
+      <p>Av. General Carneiro, 120 · Ponte Preta<br>Campinas, SP · CEP 13041-306</p>
+      <p>Ligar: <a class="sublinha" href="tel:+551932366120">(19) 3236-6120</a> · <a class="sublinha" href="tel:+551932368472">(19) 3236-8472</a><br>WhatsApp: <a class="sublinha" href="https://wa.me/5519996399366" target="_blank" rel="noopener">(19) 99639-9366</a><br><a class="sublinha" href="mailto:e018797a@educacao.sp.gov.br">e018797a@educacao.sp.gov.br</a></p>
+      <p class="rodape-redes"><a class="sublinha" href="https://www.instagram.com/escoladombarreto/" target="_blank" rel="noopener">Instagram ↗</a><a class="sublinha" href="https://www.facebook.com/EEDomBarreto/" target="_blank" rel="noopener">Facebook ↗</a></p>
+    </div>
+    <div>
+      <strong>Navegar</strong>
+      <p><a class="sublinha" href="#linha">Linha do tempo</a><br><a class="sublinha" href="#seda">A seda</a><br><a class="sublinha" href="#quiz">Quiz</a><br><a class="sublinha" href="#sobre">Sobre o projeto</a></p>
+    </div>
+    <div>
+      <strong>Projeto de extensão</strong>
+      <p>Sistemas de Informação · Anhanguera<br>Desenvolvido por Gabriel de Oliveira Cabreira Sanches</p>
+    </div>
+  </div>
+  <p class="letreiro" id="letreiro" aria-label="Dom Barreto">Dom Barreto</p>
+  <div class="rodape-base">
+    <span>Memorial Histórico Digital · escola desde 1925</span>
+    <a href="#inicio" class="voltar sublinha">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<!-- Botão flutuante: volta ao topo e mostra quanto da página já foi lido -->
+<a href="#inicio" class="topo-btn" id="topoBtn" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="anel-fundo"/><circle cx="24" cy="24" r="21" class="anel-prog" id="anelProg" pathLength="1"/><path d="M24 31V17m-6 6 6-6 6 6" class="seta-topo"/></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
