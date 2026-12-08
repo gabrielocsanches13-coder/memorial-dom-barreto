@@ -25,6 +25,16 @@ export async function conectar(cfg) {
   ]);
 
   const app = fbApp.initializeApp(cfg.firebase);
+
+  // App Check: prova para o Firebase que o pedido veio do site de verdade, e não de um robô.
+  // Só liga quando houver uma chave em opinioes-config.js (appCheckChave).
+  if (cfg.appCheckChave) {
+    try {
+      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true; // testes no Live Server
+      const ac = await import(CDN + "firebase-app-check.js");
+      ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider(cfg.appCheckChave), isTokenAutoRefreshEnabled: true });
+    } catch (e) { console.warn("App Check não iniciou:", e); }
+  }
   const auth = fbAuth.getAuth(app);
   auth.languageCode = "pt";
   const db = fs.getFirestore(app);

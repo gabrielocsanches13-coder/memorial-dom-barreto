@@ -20,6 +20,10 @@ window.OPINIOES_CONFIG = {
     appId: "1:624748832720:web:999c9868dd3ea74f87bbd5"
   },
 
+  // App Check (proteção contra robôs): cole aqui o "ID da chave" do reCAPTCHA.
+  // Deixe "" para desligar. Veja ferramentas/OPINIOES-COMO-ATIVAR.md, parte "Proteção extra".
+  appCheckChave: "6Le7x0IuAAAAADAwRBj7YMIDFxOr39N8aRZcA02x",
+
   // Só contas Google de aluno da rede estadual de SP podem escrever
   dominioAlunos: "al.educacao.sp.gov.br",
 
