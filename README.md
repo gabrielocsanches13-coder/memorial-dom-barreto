@@ -15,8 +15,15 @@ Abra o `index.html` no navegador ou acesse o endereço publicado no GitHub Pages
 - `index.html`: a página
 - `style.css`: o visual
 - `script.js`: as animações e os dados (linha do tempo, acervo, quiz, glossário)
+- `opinioes.js`, `opinioes-firebase.js`, `opinioes-config.js`: o mural de opiniões dos alunos
+- `painel.html`, `painel.js`: o painel da direção, para aprovar os bilhetes
 - `img/`: as fotos
 - `ferramentas/`: programas em Python para conferir o site (veja `ferramentas/LEIA-ME.md`)
+
+## Mural de opiniões
+
+Os alunos entram com a conta Google da escola e penduram um bilhete no varal. A direção aprova cada bilhete no painel (`painel.html`).
+Para ativar, siga `ferramentas/OPINIOES-COMO-ATIVAR.md`.
 
 ## Créditos
 

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  PAINEL DA DIREÇÃO · MURAL DE OPINIÕES · EE Dom Barreto
+  Só abre para os e-mails cadastrados como direção no Firebase (coleção "admins").
+  Endereço: o mesmo do site, terminando em /painel.html
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel da direção · Mural de opiniões · EE Dom Barreto</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b3328'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23e8c987' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' font-style='italic' fill='%23e8c987'%3EDB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body{background:var(--creme)}
+  .pn-topo{display:flex;align-items:center;gap:16px;padding:18px max(5vw,16px);background:var(--verde);color:var(--creme)}
+  .pn-topo h1{font-size:26px;margin:0}
+  .pn-topo small{display:block;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ouro2)}
+  .pn-topo .pn-sair{margin-left:auto;background:none;border:1px solid rgba(232,201,135,.5);color:var(--creme);border-radius:99px;padding:8px 16px;font:600 14px var(--sans);cursor:pointer}
+  .pn-topo a{color:var(--ouro2);font:600 14px var(--sans)}
+  main.pn{max-width:1100px;margin:0 auto;padding:32px max(4vw,16px) 80px}
+  .pn-cartao{background:#fbf6ea;border-radius:20px;padding:26px clamp(18px,3vw,32px);box-shadow:inset 0 0 0 1px rgba(184,146,74,.3),0 20px 40px -30px rgba(29,27,22,.4);margin-bottom:28px}
+  .pn-cartao h2{font-size:32px;margin-bottom:6px;color:var(--verde)}
+  .pn-cartao>p{color:var(--suave)}
+  .pn-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .pn-num{border-radius:16px;padding:16px;background:#fffdf7;box-shadow:inset 0 0 0 1px rgba(184,146,74,.25)}
+  .pn-num b{display:block;font:600 40px/1 var(--serif);color:var(--verde)}
+  .pn-num span{font-size:13px;color:var(--suave)}
+  .pn-abas{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+  .pn-abas button{border:1px solid rgba(27,51,40,.25);background:none;border-radius:99px;padding:8px 16px;font:600 14px var(--sans);cursor:pointer;color:var(--verde)}
+  .pn-abas button[aria-pressed=true]{background:var(--verde);color:var(--ouro2);border-color:var(--verde)}
+  .pn-acoes-topo{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .pn-lista{display:grid;gap:14px}
+  .pn-item{display:grid;grid-template-columns:1fr auto;gap:12px 20px;padding:18px 20px;border-radius:16px;background:#fffdf7;box-shadow:inset 0 0 0 1px rgba(184,146,74,.25)}
+  .pn-item.alerta{box-shadow:inset 0 0 0 2px #c9784f}
+  .pn-item q{display:block;font:italic 500 20px/1.4 var(--serif);quotes:"“" "”";white-space:pre-line;overflow-wrap:anywhere}
+  .pn-meta{font-size:13.5px;color:var(--suave);margin-top:8px}
+  .pn-meta b{color:var(--verde2)}
+  .pn-flag{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:#f2d6c8;color:#7a2f18;font:700 12px var(--sans)}
+  .pn-botoes{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:140px}
+  .pn-b{border:0;border-radius:99px;padding:9px 16px;font:700 13.5px var(--sans);cursor:pointer;background:#ece2cc;color:var(--verde)}
+  .pn-b.sim{background:var(--verde);color:var(--ouro2)}
+  .pn-b.nao{background:#f2d6c8;color:#7a2f18}
+  .pn-b.fraco{background:none;text-decoration:underline;color:var(--suave)}
+  .pn-b:disabled{opacity:.5;cursor:wait}
+  .pn-vazio{padding:26px;text-align:center;color:var(--suave);font:italic 500 20px var(--serif)}
+  .pn-form{display:grid;gap:12px}
+  .pn-form textarea,.pn-form input,.pn-form select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(91,74,46,.3);background:#fffdf7;font:500 15px var(--sans)}
+  .pn-form label{display:grid;gap:6px;font:700 13px var(--sans);color:var(--verde2)}
+  .pn-linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+  .pn-linha>label{flex:1 1 220px}
+  table.pn-tab{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:14px}
+  .pn-tab th,.pn-tab td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(184,146,74,.3)}
+  .pn-tab code{font:600 15px ui-monospace,Consolas,monospace;color:var(--verde)}
+  .pn-aviso{padding:12px 16px;border-radius:12px;background:rgba(61,110,85,.1);color:var(--verde2);font-size:14.5px;margin:12px 0 0}
+  .pn-aviso.erro{background:rgba(160,86,58,.12);color:#8a3b22}
+  .pn-entrar{max-width:520px;margin:10vh auto;text-align:center}
+  .pn-entrar .btn-google{margin-top:12px}
+  .pn-cartoes{display:none}
+  details.pn-det summary{cursor:pointer;font:700 15px var(--sans);color:var(--verde)}
+  @media (max-width:640px){.pn-item{grid-template-columns:1fr}.pn-botoes{flex-direction:row;flex-wrap:wrap}.pn-nums{grid-template-columns:1fr 1fr 1fr}.pn-num b{font-size:30px}}
+  /* impressão dos cartões de acesso (plano B) */
+  @media print{
+    body>*:not(.pn-cartoes){display:none!important}
+    body::after{display:none}
+    .pn-cartoes{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+    .pn-cartoes div{border:1px dashed #555;padding:14px;break-inside:avoid;font:14px Arial,sans-serif}
+    .pn-cartoes b{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<header class="pn-topo">
+  <div><small>EE Dom Barreto · Mural de opiniões</small><h1>Painel da direção</h1></div>
+  <a href="index.html#opinioes">Ver o mural ↗</a>
+  <button class="pn-sair" id="pnSair" hidden>Sair</button>
+</header>
+<main class="pn" id="pn" aria-live="polite"><p class="pn-vazio">Carregando…</p></main>
+<div class="pn-cartoes" id="pnCartoes"></div>
+<script src="opinioes-config.js"></script>
+<script type="module" src="painel.js"></script>
+</body>
+</html>

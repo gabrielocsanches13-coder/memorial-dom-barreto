@@ -1700,4 +1700,10 @@
       obsMapa.observe(mapa);
     }
   }
+
+  /* mural de opiniões aberto direto do arquivo (file://): módulos não carregam assim */
+  if (location.protocol === "file:" && document.getElementById("opCaixa")) {
+    const v = document.getElementById("varalVazio");
+    if (v) v.textContent = "O mural de opiniões só funciona com o site publicado ou aberto pelo Live Server.";
+  }
 }
