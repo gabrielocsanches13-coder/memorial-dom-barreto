@@ -1587,3 +1587,14 @@ html.calmo .hero-etapas li.on{animation:none}
 html.calmo .bilhete,html.calmo .bilhete.novo{animation:none}
 .op-senha[hidden]{display:none}
 .op-link{text-align:left}
+
+
+/* ===== Escolha do quiz: História e seda ou A escola ===== */
+.quiz-temas{display:flex;flex-wrap:wrap;gap:10px;max-width:760px;margin:0 0 18px}
+.quiz-tema{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid rgba(232,201,135,.45);background:transparent;color:var(--creme);font:600 15px var(--sans);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.quiz-tema span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(232,201,135,.18);color:var(--ouro2);transition:background .3s,color .3s}
+.quiz-tema:hover{background:rgba(232,201,135,.12)}
+.quiz-tema.on{background:var(--ouro2);border-color:var(--ouro2);color:var(--verde)}
+.quiz-tema.on span{background:var(--verde);color:var(--ouro2)}
+.quiz-tema:focus-visible{outline:2px solid var(--ouro2);outline-offset:3px}
+@media (max-width:480px){.quiz-tema{flex:1 1 100%;justify-content:space-between}}
