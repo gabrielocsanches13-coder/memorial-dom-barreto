@@ -172,62 +172,17 @@
   vigiarImagensExternas(); /* de novo, agora com as fotos do álbum já na página */
   addEventListener("load", vigiarImagensExternas);
 
-  /* ===== Abertura com rolagem (inspirada em sites de "scrollytelling") =====
-     A seção de abertura fica presa na tela enquanto a página anda 360vh.
-     Tudo é calculado a partir do progresso p (0 a 1):
-     - o título "deita" para trás, como se caísse no chão da cena;
-     - a câmera avança até a porta da escola, onde acende um halo dourado;
-     - as quatro etapas da história se abrem uma de cada vez. */
+  /* ===== Abertura =====
+     Uma tela só, sem prender a rolagem: título, ilustração da fachada e fundo de seda.
+     (As etapas 01–04 e o efeito de câmera foram tirados porque deixavam a página pesada
+     e davam a impressão de que a rolagem tinha travado.) */
   const heroTrilho = document.getElementById("heroTrilho");
   const heroTxt = document.getElementById("heroTxt");
   const heroArte = document.getElementById("heroArte");
-  const heroEtapas = document.getElementById("heroEtapas");
-  const heroRolar = document.getElementById("heroRolar");
-  const etapasHero = [...heroEtapas.querySelectorAll("li")];
-  const limites = [0, .4, .62, .84];
-  const lim = v => Math.min(Math.max(v, 0), 1);
-  const easeInOutQuad = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-  let camAtual = 0, etapaAtual = -1, heroLaco = false;
-  const progressoHero = () => {
-    const r = heroTrilho.getBoundingClientRect();
-    return lim(-r.top / (r.height - innerHeight));
-  };
-  const desenharHero = () => {
-    const p = progressoHero();
-    const h = easeInOutQuad(lim(p / .38));
-    heroTxt.style.transform = `translateY(${-34 * h}vh) rotateX(${62 * h}deg) scale(${1 - .12 * h})`;
-    /* no celular o título some antes e o painel só entra depois, para não se cruzarem */
-    const cel = innerWidth <= 760;
-    const op = cel ? 1 - lim((p - .03) / .09) : 1 - lim((p - .10) / .14);
-    heroTxt.style.opacity = op;
-    heroTxt.style.pointerEvents = op < .5 ? "none" : "";
-    const a = cel ? lim((p - .15) / .07) : lim((p - .08) / .16);
-    heroEtapas.style.opacity = a;
-    heroEtapas.style.transform = `translateY(${(1 - a) * 40}px)`;
-    heroEtapas.style.pointerEvents = a < .5 ? "none" : "";
-    heroRolar.style.setProperty("--linha", 1 - lim(p / .10));
-    heroRolar.style.opacity = 1 - lim((p - .04) / .08);
-    heroRolar.style.pointerEvents = p > .1 ? "none" : "";
-    const i = limites.reduce((acc, l, k) => p >= l ? k : acc, 0);
-    if (i !== etapaAtual) {
-      etapaAtual = i;
-      heroEtapas.style.setProperty("--etapa", i + 1);
-      etapasHero.forEach((li, k) => { li.classList.toggle("on", k === i); li.querySelector("button").setAttribute("aria-current", k === i ? "step" : "false"); });
-    }
-    /* câmera: desliza para a frente e desacelera no fim, como na referência */
-    const alvo = 1 - Math.pow(1 - p, 2);
-    const direto = reduzir || calmo();
-    camAtual = direto ? alvo : camAtual + (alvo - camAtual) * .2;
-    heroArte.style.setProperty("--g", camAtual.toFixed(4));
-    heroArte.style.setProperty("--halo", lim((camAtual - .72) / .2).toFixed(3));
-    document.getElementById("topoBtn")?.classList.toggle("na-abertura", heroTrilho.getBoundingClientRect().bottom > innerHeight + 2);
-    return Math.abs(alvo - camAtual) > .0005;
-  };
-  const cicloHero = () => {
-    const continuar = desenharHero();
-    if (continuar) requestAnimationFrame(cicloHero); else heroLaco = false;
-  };
-  const acordarHero = () => { if (!heroLaco) { heroLaco = true; requestAnimationFrame(cicloHero); } };
+  heroArte.style.setProperty("--g", "0");
+  heroArte.style.setProperty("--halo", "0");
+  /* o botão "voltar ao topo" fica escondido enquanto a abertura ocupa a tela */
+  const marcarTopo = () => document.getElementById("topoBtn")?.classList.toggle("na-abertura", heroTrilho.getBoundingClientRect().bottom > innerHeight * .5);
   /* posiciona a ilustração logo abaixo do texto e garante que a porta fique visível */
   const palcoHero = document.querySelector(".hero-palco");
   const ajustarArte = () => {
@@ -243,17 +198,10 @@
     heroArte.style.width = `${Math.max(largura, 300)}px`;
   };
   ajustarArte();
-  addEventListener("scroll", acordarHero, { passive: true });
-  addEventListener("resize", () => { ajustarArte(); acordarHero(); });
+  addEventListener("scroll", marcarTopo, { passive: true });
+  addEventListener("resize", () => { ajustarArte(); marcarTopo(); });
   document.fonts?.ready.then(ajustarArte);
-  desenharHero();
-  /* clicar numa etapa leva a página até ela */
-  heroEtapas.addEventListener("click", e => {
-    const b = e.target.closest("button[data-p]");
-    if (!b) return;
-    const topo = heroTrilho.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: topo + (+b.dataset.p) * (heroTrilho.offsetHeight - innerHeight), behavior: reduzir || calmo() ? "auto" : "smooth" });
-  });
+  marcarTopo();
 
   /* ===== Revelar no scroll ===== */
   const obsRevelar = new IntersectionObserver(entradas => {
@@ -1705,6 +1653,8 @@
       const uR = gl.getUniformLocation(prog, "r"), uT = gl.getUniformLocation(prog, "t"), uM = gl.getUniformLocation(prog, "m");
       let mX = .5, mY = .5, sX = .5, sY = .5, heroVisivel = true, sedaRodando = false;
       const escala = 0.6; // desenha em resolução menor para ficar leve
+      /* no celular (ou tela de toque) o fundo é desenhado uma vez só e fica parado, para não pesar */
+      const sedaParada = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
       const ajustar = () => {
         tela.width = Math.round(tela.clientWidth * escala);
         tela.height = Math.round(tela.clientHeight * escala);
@@ -1720,7 +1670,7 @@
         gl.uniform1f(uT, reduzir ? 8 : agora / 1000);
         gl.uniform2f(uM, sX, sY);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
-        if (heroVisivel && !reduzir && !calmo()) requestAnimationFrame(desenhar);
+        if (heroVisivel && !reduzir && !calmo() && !sedaParada) requestAnimationFrame(desenhar);
         else sedaRodando = false;
       };
       function iniciarSeda() { if (!sedaRodando) { sedaRodando = true; requestAnimationFrame(desenhar); } }
