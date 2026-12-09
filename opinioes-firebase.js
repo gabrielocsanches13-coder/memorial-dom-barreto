@@ -45,7 +45,7 @@ export async function conectar(cfg) {
 
     /* ---------- conta ---------- */
     aoMudarUsuario: cb => fbAuth.onAuthStateChanged(auth, u => cb(u ? {
-      uid: u.uid, email: u.email || "", nome: u.displayName || "", verificado: !!u.emailVerified
+      uid: u.uid, email: u.email || "", nome: u.displayName || "", verificado: !!u.emailVerified, anonimo: !!u.isAnonymous
     } : null)),
     entrarGoogle: (dominio) => {
       const p = new fbAuth.GoogleAuthProvider();
@@ -56,6 +56,7 @@ export async function conectar(cfg) {
       return fbAuth.signInWithPopup(auth, p);
     },
     entrarSenha: (usuario, senha) => fbAuth.signInWithEmailAndPassword(auth, emailDaConta(usuario, cfg), senha),
+    entrarAnonimo: () => fbAuth.signInAnonymously(auth),
     sair: () => fbAuth.signOut(auth),
 
     /* ---------- mural (alunos) ---------- */
@@ -110,7 +111,11 @@ export async function conectar(cfg) {
         await fbApp.deleteApp(app2).catch(() => {});
       }
     },
-    removerContaEscola: uid => fs.deleteDoc(ref("alunos", uid))
+    removerContaEscola: uid => fs.deleteDoc(ref("alunos", uid)),
+
+    /* Código da escola (alunos sem conta). Só a direção lê e troca. */
+    lerCodigo: async () => { const d = await fs.getDoc(ref("config", "mural")); return d.exists() ? (d.data().codigo || "") : ""; },
+    salvarCodigo: (codigo, email) => fs.setDoc(ref("config", "mural"), { codigo: String(codigo).trim(), trocadoPor: email || "", trocadoEm: fs.serverTimestamp() })
   };
 }
 
