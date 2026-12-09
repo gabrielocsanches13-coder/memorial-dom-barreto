@@ -73,7 +73,6 @@
     <a href="#acervo">Acervo</a>
     <a href="#patrono">Patrono</a>
     <a href="#comunidade">Comunidade</a>
-    <a href="#opinioes">Opiniões</a>
     <a href="#quiz">Quiz</a>
   </nav>
 </header>
@@ -402,23 +401,6 @@
   <p class="com-txt preenche">Ao tombar o prédio, o CONDEPACC recomendou criar programação cultural e painéis na escola que contassem a história do edifício. Este site nasceu com esse mesmo propósito: fazer com que cada aluno saiba que estuda dentro de um capítulo da história de Campinas.</p>
 </section>
 
-<!-- MURAL DE OPINIÕES: bilhetes dos alunos num varal (dados no Firebase, veja opinioes.js) -->
-<section class="band bege opinioes" id="opinioes">
-  <div class="cab reveal">
-    <p class="sobre">Mural de opiniões</p>
-    <button class="ouvir" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ouvir</span></button>
-    <h2 class="dividir">O que os alunos dizem da Dom Barreto</h2>
-    <p class="intro">Um varal de bilhetes escritos por quem estuda aqui. Para pendurar o seu, basta escrever o seu nome e o código da escola, que a direção passa na sala de aula. A direção lê cada bilhete antes de ele aparecer no mural.</p>
-  </div>
-  <div class="varal" id="varal">
-    <p class="varal-conta" id="varalConta" aria-live="polite"></p>
-    <div class="varal-bilhetes" id="varalBilhetes" tabindex="0" aria-label="Bilhetes dos alunos"></div>
-    <p class="varal-vazio" id="varalVazio">Carregando o mural…</p>
-  </div>
-  <div class="op-caixa" id="opCaixa" aria-live="polite"></div>
-  <p class="op-nota">Só quem tem o código da escola consegue escrever, e cada aluno pode pendurar um bilhete. O mural mostra apenas o primeiro nome e a etapa.</p>
-</section>
-
 <!-- QUIZ -->
 <section class="band curvas-bg verde quiz" id="quiz">
   <div class="cab reveal">
@@ -583,7 +565,7 @@
     <div class="sp-bloco reveal">
       <h3>Tecnologias</h3>
       <ul class="sp-chips">
-        <li>HTML5</li><li>CSS3</li><li>JavaScript puro, sem frameworks</li><li>SVG e CSS 3D</li><li>Python para checagens automáticas</li><li>Síntese de voz no audioguia</li><li>Firebase no mural de opiniões</li>
+        <li>HTML5</li><li>CSS3</li><li>JavaScript puro, sem frameworks</li><li>SVG e CSS 3D</li><li>Python para checagens automáticas</li><li>Síntese de voz no audioguia</li>
       </ul>
       <h3 class="sp-h3b">Feito para todos</h3>
       <ul class="sp-chips claro">
@@ -619,7 +601,7 @@
     </div>
     <div>
       <strong>Navegar</strong>
-      <p><a class="sublinha" href="#linha">Linha do tempo</a><br><a class="sublinha" href="#seda">A seda</a><br><a class="sublinha" href="#opinioes">Mural de opiniões</a><br><a class="sublinha" href="#quiz">Quiz</a><br><a class="sublinha" href="#sobre">Sobre o projeto</a></p>
+      <p><a class="sublinha" href="#linha">Linha do tempo</a><br><a class="sublinha" href="#seda">A seda</a><br><a class="sublinha" href="#quiz">Quiz</a><br><a class="sublinha" href="#sobre">Sobre o projeto</a></p>
     </div>
     <div>
       <strong>Projeto de extensão</strong>
@@ -639,7 +621,5 @@
 </a>
 
 <script src="script.js?v=2"></script>
-<script src="opinioes-config.js"></script>
-<script type="module" src="opinioes.js?v=3"></script>
 </body>
 </html>
