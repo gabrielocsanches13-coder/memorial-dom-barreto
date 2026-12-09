@@ -1520,3 +1520,7 @@ html.calmo .hero-etapas li.on{animation:none}
 
 /* ===== Abertura mais leve no celular: menos partículas ===== */
 @media (max-width:760px){.hero-particulas i:nth-child(n+5){display:none}}
+
+/* ===== Abertura: ilustração centralizada em qualquer tela ===== */
+.hero-arte,.hero-arte[style]{--hx:50%}
+@media (min-width:1100px){.hero-arte{--hx:50%}}
