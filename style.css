@@ -1223,7 +1223,7 @@ html.calmo .bento-item.ativo .selo{animation:none;transform:rotate(-16deg)}
 .odo .col span{margin-bottom:.4em!important}
 
 /* ===== Abertura com rolagem (referência: hero "scroll-driven") ===== */
-.hero-trilho{position:relative;height:360vh}
+.hero-trilho{position:relative;height:100vh;height:100svh} /* uma tela só: a abertura não prende mais a rolagem */
 .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:0;display:block;padding:0;overflow:hidden}
 .hero::after{display:none}
 .hero-sombra{position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -1517,3 +1517,6 @@ html.calmo .hero-etapas li.on{animation:none}
 .quiz-tema.on span{background:var(--verde);color:var(--ouro2)}
 .quiz-tema:focus-visible{outline:2px solid var(--ouro2);outline-offset:3px}
 @media (max-width:480px){.quiz-tema{flex:1 1 100%;justify-content:space-between}}
+
+/* ===== Abertura mais leve no celular: menos partículas ===== */
+@media (max-width:760px){.hero-particulas i:nth-child(n+5){display:none}}
