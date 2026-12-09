@@ -942,22 +942,54 @@
     { p: "Quantos anos a escola comemorou em 22 de agosto de 1984?", o: ["25 anos", "59 anos", "100 anos"], c: 1, e: "Foram 59 anos, o que situa a fundação em 1925." },
     { p: "O que significa a sigla EJA?", o: ["Ensino Jurídico Avançado", "Escola de Jovens Artistas", "Educação de Jovens e Adultos"], c: 2, e: "É o ensino para quem não pôde concluir os estudos na idade esperada." }
   ];
+
+  /* Segundo quiz: só sobre a escola, ontem e hoje. Todas as respostas estão
+     nas seções do site, com as fontes listadas em "Fontes e referências". */
+  const bancoEscola = [
+    { p: "Qual é o endereço atual da Escola Dom Barreto?", o: ["Av. General Carneiro, 120", "Av. da Saudade, 543", "Rua 7 de Setembro, 120"], c: 0, e: "A escola fica na Av. General Carneiro, 120, no bairro Ponte Preta." },
+    { p: "Em que bairro de Campinas fica a escola?", o: ["Ponte Preta", "Cambuí", "Sousas"], c: 0, e: "Ela fica na Ponte Preta, perto do Estádio Moisés Lucarelli." },
+    { p: "Que estádio fica perto da escola, segundo o mapa do site?", o: ["Moisés Lucarelli", "Brinco de Ouro", "Pacaembu"], c: 0, e: "O Estádio Moisés Lucarelli aparece no mapa, pertinho da escola." },
+    { p: "Por quantos anos a escola funcionou no prédio da Avenida da Saudade?", o: ["25 anos", "52 anos", "100 anos"], c: 1, e: "Foram 52 anos no antigo prédio, segundo o Correio Popular de 1984." },
+    { p: "Como o Correio Popular descrevia o antigo prédio da Avenida da Saudade?", o: ["O mais antigo prédio escolar de Campinas", "O maior prédio do centro", "O primeiro prédio tombado da cidade"], c: 0, e: "O jornal o apontava como o mais antigo prédio escolar de Campinas." },
+    { p: "Como a Dom Barreto começou, em 1925?", o: ["Como um grupo escolar", "Como um colégio particular", "Como uma faculdade"], c: 0, e: "Ela começou como Grupo Escolar Dom Barreto: várias classes num mesmo prédio, cada uma com seu professor." },
+    { p: "Segundo a historiadora Rosa Fátima de Souza, o Grupo Escolar Dom Barreto estava entre…", o: ["Os sete primeiros grupos escolares de Campinas", "As dez maiores escolas do Brasil", "As primeiras escolas técnicas do estado"], c: 0, e: "O estudo dela lista a Dom Barreto, de 1925, entre os sete primeiros grupos escolares da cidade." },
+    { p: "Quem era a diretora da escola em 1982, quando veio o prédio novo?", o: ["Maria Fernanda Schiavinatto", "Rosa Fátima de Souza", "João Falchi Trinca"], c: 0, e: "Era Maria Fernanda Schiavinatto. Rosa Fátima de Souza é a historiadora, e João Falchi Trinca, o jornalista do acervo." },
+    { p: "Em 1982, quantos anos a diretora Maria Fernanda Schiavinatto tinha dedicado à Dom Barreto?", o: ["5 anos", "28 anos", "50 anos"], c: 1, e: "Dos 33 anos de magistério, 28 tinham sido dedicados à Dom Barreto." },
+    { p: "Quem se mobilizou para a escola ganhar um prédio novo?", o: ["Só o governo federal", "Os operários da fábrica de seda", "Pais, professores, vereadores e jornalistas"], c: 2, e: "Foi uma luta da comunidade, que durou mais de três anos." },
+    { p: "Quanto tempo durou a mobilização pelo novo prédio?", o: ["Cerca de um mês", "Mais de três anos", "Vinte anos"], c: 1, e: "Foram mais de três anos de mobilização até o restauro de 1982." },
+    { p: "Quem era dono do antigo prédio da Avenida da Saudade?", o: ["O grupo Matarazzo", "A família Gagliardi", "A Igreja Católica"], c: 1, e: "A família Gagliardi, herdeira do imóvel, pretendia vender o terreno." },
+    { p: "Quanto tempo depois do aniversário de 59 anos começou a demolição do prédio antigo?", o: ["Dois dias", "Dois meses", "Dois anos"], c: 0, e: "A escola fez 59 anos em 22 de agosto de 1984, e a demolição começou no dia 24." },
+    { p: "Que etapas de ensino a escola oferece hoje?", o: ["Só Ensino Fundamental", "Ensino Fundamental, Ensino Médio e EJA", "Ensino Médio e faculdade"], c: 1, e: "Segundo o Censo Escolar 2025, a escola tem Fundamental, Médio e EJA." },
+    { p: "Em quais turnos a escola funciona?", o: ["Só de manhã", "Manhã e tarde", "Manhã, tarde e noite"], c: 2, e: "Ela funciona nos três turnos, e a EJA atende quem estuda à noite." },
+    { p: "Quantas matrículas a escola tinha no Censo Escolar 2025?", o: ["Cerca de 300", "Cerca de 1.860", "Cerca de 10.000"], c: 1, e: "Foram 1.862 matrículas, segundo dados do Inep reunidos pelo QEdu." },
+    { p: "Quantos professores a escola tinha, segundo os dados do Inep?", o: ["12", "81", "300"], c: 1, e: "Eram 81 professores, segundo os dados do Inep reunidos pelo QEdu." },
+    { p: "Quantos anos a escola completou em 2025?", o: ["59 anos", "75 anos", "100 anos"], c: 2, e: "Fundada em 1925, ela completou um século em 2025." },
+    { p: "O que funciona hoje no antigo complexo da fábrica, além da escola?", o: ["Um shopping e um cinema", "O jornal Correio Popular e o almoxarifado da Prefeitura", "Um hospital e a rodoviária"], c: 1, e: "Três instituições dividem o antigo complexo: a escola, o Correio Popular e o almoxarifado central da Prefeitura." },
+    { p: "Que rua, com calçamento original, faz parte do entorno protegido da escola?", o: ["Rua 7 de Setembro", "Rua 13 de Maio", "Rua Barão de Jaguara"], c: 0, e: "Um trecho da Rua 7 de Setembro, com o calçamento original, entrou no tombamento." },
+    { p: "Por que, em 2018, uma obra na escola precisou de autorização do CONDEPACC?", o: ["Porque a escola era particular", "Porque o prédio é tombado", "Porque a obra era em outra cidade"], c: 1, e: "Num imóvel tombado, obras como a recuperação estrutural precisam ser autorizadas pelo conselho." },
+    { p: "O que o CONDEPACC recomendou criar na escola ao tombar o prédio?", o: ["Programação cultural e painéis sobre a história do edifício", "Um estacionamento", "Uma fachada moderna de vidro"], c: 0, e: "Este site nasceu com o mesmo propósito: contar a história do prédio para quem estuda nele." },
+    { p: "O que é o patrono de uma escola?", o: ["O diretor mais antigo", "O dono do prédio", "A pessoa homenageada que dá nome à escola"], c: 2, e: "O patrono desta escola é Dom Francisco de Campos Barreto." }
+  ];
+  const bancos = { historia: bancoPerguntas, escola: bancoEscola };
+  let temaAtual = "historia";
   const TOTAL_Q = 5, LETRAS = ["A", "B", "C"];
   const embaralhar = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   /* sorteio sem repetir: as perguntas que já saíram só voltam depois que
      todas as outras do banco tiverem aparecido (a memória dura entre visitas) */
-  let jaSairam = new Set();
-  try { jaSairam = new Set(JSON.parse(localStorage.getItem("quizJaSairam") || "[]")); } catch { }
+  const chaveTema = t => t === "historia" ? "quizJaSairam" : "quizJaSairam_" + t;
+  const lerSairam = t => { try { return new Set(JSON.parse(localStorage.getItem(chaveTema(t)) || "[]")); } catch { return new Set(); } };
+  let jaSairam = lerSairam(temaAtual);
   const escolherPerguntas = () => {
-    let novas = embaralhar(bancoPerguntas.filter(q => !jaSairam.has(q.p)));
+    const banco = bancos[temaAtual];
+    let novas = embaralhar(banco.filter(q => !jaSairam.has(q.p)));
     if (novas.length < TOTAL_Q) {
-      const resto = embaralhar(bancoPerguntas.filter(q => !novas.includes(q)));
+      const resto = embaralhar(banco.filter(q => !novas.includes(q)));
       jaSairam = new Set();
       novas = [...novas, ...resto.slice(0, TOTAL_Q - novas.length)];
     }
     const escolhidas = novas.slice(0, TOTAL_Q);
     escolhidas.forEach(q => jaSairam.add(q.p));
-    try { localStorage.setItem("quizJaSairam", JSON.stringify([...jaSairam])); } catch { }
+    try { localStorage.setItem(chaveTema(temaAtual), JSON.stringify([...jaSairam])); } catch { }
     return escolhidas;
   };
   const novaPartida = () => escolherPerguntas().map(q => {
@@ -1059,6 +1091,15 @@
     const b = i >= 0 && quizCaixa.querySelector(`.quiz-op[data-i="${i}"]`);
     if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });
+  /* botões para escolher o quiz: História e seda ou A escola */
+  const temas = document.querySelectorAll(".quiz-tema");
+  temas.forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.banco === temaAtual || !bancos[b.dataset.banco]) return;
+    temaAtual = b.dataset.banco;
+    temas.forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+    jaSairam = lerSairam(temaAtual);
+    perguntas = novaPartida(); qi = 0; acertos = 0; sequencia = 0; respostas = []; mostrarPergunta();
+  }));
   mostrarPergunta();
 
   /* ===== Copiar o e-mail da escola =====
