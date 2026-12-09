@@ -183,24 +183,27 @@
   heroArte.style.setProperty("--halo", "0");
   /* o botão "voltar ao topo" fica escondido enquanto a abertura ocupa a tela */
   const marcarTopo = () => document.getElementById("topoBtn")?.classList.toggle("na-abertura", heroTrilho.getBoundingClientRect().bottom > innerHeight * .5);
-  /* posiciona a ilustração logo abaixo do texto e garante que a porta fique visível */
+  /* ilustração grande e centralizada logo abaixo do texto. Ela aparece inteira:
+     se não couber na tela, a abertura fica um pouco mais alta que a tela. */
   const palcoHero = document.querySelector(".hero-palco");
+  const heroSec = document.getElementById("inicio");
   const ajustarArte = () => {
-    if (innerWidth <= 760) {
-      heroArte.style.width = "";
-      heroArte.style.top = `${Math.max(palcoHero.offsetTop + heroTxt.offsetHeight + 18, innerHeight * .44)}px`;
-      return;
-    }
-    const topo = Math.max(palcoHero.offsetTop + heroTxt.offsetHeight + 28, innerHeight * .5);
-    const larguraPorta = (innerHeight - topo - 36) / (.77 * .867);
-    const largura = Math.min(innerWidth * .9, innerHeight * .54 * 1.154, larguraPorta);
+    const cel = innerWidth <= 760;
+    const topo = palcoHero.offsetTop + heroTxt.offsetHeight + (cel ? 18 : 28);
+    const largura = cel
+      ? Math.min(innerWidth * .94, 560)
+      : Math.min(innerWidth * .9, 820, innerHeight * .82 * 600 / 520);
+    const altura = largura * 520 / 600;
     heroArte.style.top = `${topo}px`;
-    heroArte.style.width = `${Math.max(largura, 300)}px`;
+    heroArte.style.width = `${Math.round(largura)}px`;
+    const total = Math.max(innerHeight, Math.round(topo + altura + (cel ? 90 : 100)));
+    heroTrilho.style.height = heroSec.style.height = `${total}px`;
   };
   ajustarArte();
   addEventListener("scroll", marcarTopo, { passive: true });
   addEventListener("resize", () => { ajustarArte(); marcarTopo(); });
-  document.fonts?.ready.then(ajustarArte);
+  /* quando as fontes chegam o texto muda de altura: reposiciona e avisa o fundo de seda */
+  document.fonts?.ready.then(() => { ajustarArte(); dispatchEvent(new Event("resize")); });
   marcarTopo();
 
   /* ===== Revelar no scroll ===== */
