@@ -2,7 +2,9 @@
   MURAL DE OPINIÕES DOS ALUNOS
   ----------------------------
   Mostra os bilhetes aprovados pela direção num "varal" e deixa o aluno
-  escrever o seu depois de entrar com a conta da escola.
+  escrever o seu depois de entrar com o usuário e a senha que a direção entregou.
+  (O login com a conta Google da escola foi tirado: a Secretaria da Educação
+  bloqueia apps de fora nas contas @al.educacao.sp.gov.br, erro access_not_configured.)
   As regras de quem pode ler e escrever ficam no Firebase (ferramentas/firestore.rules),
   não aqui: mesmo que alguém mexa neste arquivo, o banco recusa o que não for permitido.
 */
@@ -60,7 +62,7 @@ function desenharMural(lista) {
 
 /* ---------- telas da caixa do aluno ---------- */
 function telaEntrar(msg) {
-  const form = el("form", { class: "op-senha", hidden: true, onsubmit: async ev => {
+  const form = el("form", { class: "op-senha", onsubmit: async ev => {
       ev.preventDefault();
       const f = ev.target, bt = f.querySelector("button");
       bt.disabled = true; bt.textContent = "Entrando…";
@@ -75,18 +77,8 @@ function telaEntrar(msg) {
   trocar(
     el("div", { class: "op-entrar" },
       el("h3", {}, "Escreva o seu bilhete"),
-      el("p", {}, "Entre com a sua conta Google da escola, a que termina em ", el("b", {}, "@" + cfg.dominioAlunos), ". Não sabe qual é? Ele aparece no canto de cima da Secretaria Escolar Digital (SED), depois que você entra."),
-      el("button", { class: "btn-google", type: "button", onclick: async ev => {
-          const bt = ev.currentTarget; bt.disabled = true;
-          try { await api.entrarGoogle(cfg.dominioAlunos); }
-          catch (e) { bt.disabled = false; telaEntrar(erroAmigavel(e)); }
-        } },
-        el("span", { class: "g", "aria-hidden": "true" }), "Entrar com a conta da escola"),
+      el("p", {}, "Entre com o usuário e a senha que você recebeu da direção da escola. Ainda não recebeu? Peça na secretaria."),
       msg ? aviso(msg, "erro") : null,
-      el("button", { class: "op-link", type: "button", "aria-expanded": "false", onclick: ev => {
-          form.hidden = !form.hidden; ev.currentTarget.setAttribute("aria-expanded", String(!form.hidden));
-          if (!form.hidden) form.usuario.focus();
-        } }, "Recebeu usuário e senha da direção? Entre por aqui"),
       form
     )
   );
@@ -95,9 +87,9 @@ function telaEntrar(msg) {
 
 function telaContaErrada() {
   trocar(el("div", { class: "op-entrar" },
-    el("h3", {}, "Use a conta da escola"),
-    aviso(`Você entrou com ${usuario.email}. Para escrever no mural, entre com a conta que termina em @${cfg.dominioAlunos}.`, "erro"),
-    el("button", { class: "btn verde", type: "button", onclick: () => api.sair() }, "Trocar de conta")
+    el("h3", {}, "Entre com usuário e senha"),
+    aviso(`Você entrou com ${usuario.email}. Para escrever no mural, use o usuário e a senha que a direção da escola entregou.`, "erro"),
+    el("button", { class: "btn verde", type: "button", onclick: () => api.sair() }, "Sair e entrar com usuário e senha")
   ));
 }
 
