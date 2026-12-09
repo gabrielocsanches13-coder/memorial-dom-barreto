@@ -9,7 +9,7 @@
   As regras de quem pode ler e escrever ficam no Firebase (ferramentas/firestore.rules),
   não aqui: mesmo que alguém mexa neste arquivo, o banco recusa o que não for permitido.
 */
-import { conectar, erroAmigavel, palavrasProibidas } from "./opinioes-firebase.js";
+import { conectar, erroAmigavel, palavrasProibidas } from "./opinioes-firebase.js?v=2";
 
 const cfg = window.OPINIOES_CONFIG || {};
 const $ = id => document.getElementById(id);
