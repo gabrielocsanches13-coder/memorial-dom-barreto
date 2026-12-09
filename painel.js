@@ -6,7 +6,7 @@
   - Plano B: criar contas com usuário e senha para os alunos e imprimir os cartões
   - Escolher quem mais da direção pode entrar no painel
 */
-import { conectar, erroAmigavel, palavrasProibidas, palavrasAtencao } from "./opinioes-firebase.js";
+import { conectar, erroAmigavel, palavrasProibidas, palavrasAtencao } from "./opinioes-firebase.js?v=2";
 
 const cfg = window.OPINIOES_CONFIG || {};
 const raiz = document.getElementById("pn"), btSair = document.getElementById("pnSair");
@@ -58,7 +58,7 @@ function painel() {
         el("button", { class: "pn-b sim", type: "button", id: "pnAprovarTodos", onclick: ev => acao(ev.currentTarget, aprovarSemAlerta) }, "Aprovar todos os pendentes sem alerta"),
         el("button", { class: "pn-b", type: "button", onclick: baixarCSV }, "Baixar planilha (CSV)")),
       el("div", { class: "pn-lista", id: "pnLista" })),
-    secaoContas(),
+    secaoCodigo(),
     secaoDirecao()
   );
   api.ouvirTodas(async lista => {
@@ -87,7 +87,7 @@ function desenharLista() {
       el("div", {},
         el("q", {}, o.texto),
         el("p", { class: "pn-meta" }, el("b", {}, o.nome), " · ", o.etapa, " · enviado em ", quando(api.hora(o.criadoEm)),
-          c.email ? el("span", {}, el("br"), c.nomeCompleto || "", " · ", c.email) : null,
+          (c.nomeCompleto || c.email) ? el("span", {}, el("br"), "Nome completo: ", c.nomeCompleto || "", c.email ? " · " + c.email : "") : null,
           o.revisadoPor ? el("span", {}, el("br"), `Revisado por ${o.revisadoPor}`) : null),
         alerta.length ? el("span", { class: "pn-flag" }, "Atenção: " + alerta.join(", ")) : null),
       el("div", { class: "pn-botoes" },
@@ -194,6 +194,25 @@ async function listarContas() {
   } catch (e) { alvo.replaceChildren(aviso(erroAmigavel(e), true)); }
 }
 
+/* ---------- código da escola (alunos sem conta) ---------- */
+function secaoCodigo() {
+  const atual = el("b", {}, "…");
+  const ler = async () => { const c = await api.lerCodigo().catch(() => ""); atual.textContent = c || "nenhum (o mural ainda não aceita bilhetes)"; };
+  ler();
+  return el("section", { class: "pn-cartao" },
+    el("h2", {}, "Código da escola"),
+    el("p", {}, "Para mandar um bilhete, o aluno escreve o nome e este código. Passe o código na sala de aula ou escreva no quadro. Se ele vazar para fora da escola, é só trocar aqui: os bilhetes já enviados continuam valendo."),
+    el("p", {}, "Código atual: ", atual),
+    el("form", { class: "pn-form pn-linha", onsubmit: ev => {
+        ev.preventDefault();
+        const c = ev.target.codigo.value.trim();
+        if (c.length < 4) return alert("Use um código com pelo menos 4 letras ou números.");
+        acao(ev.target.querySelector("button"), async () => { await api.salvarCodigo(c, eu.email); ev.target.reset(); await ler(); });
+      } },
+      el("label", {}, "Novo código", el("input", { name: "codigo", maxlength: "40", autocomplete: "off", placeholder: "ex.: DOMBARRETO2026" })),
+      el("button", { class: "pn-b sim", type: "submit" }, "Salvar código")));
+}
+
 /* ---------- pessoas da direção ---------- */
 function secaoDirecao() {
   const lista = el("ul", { id: "pnAdmins" });
@@ -207,7 +226,7 @@ function secaoDirecao() {
   desenhar();
   return el("section", { class: "pn-cartao" },
     el("h2", {}, "Pessoas da direção"),
-    el("p", {}, "Só estes e-mails entram no painel. Use contas Google, como as @servidor.educacao.sp.gov.br."),
+    el("p", {}, "Só estes e-mails entram no painel. Use contas Gmail comuns: as contas @servidor.educacao.sp.gov.br podem ser bloqueadas pela Secretaria da Educação."),
     lista,
     el("form", { class: "pn-form pn-linha", onsubmit: ev => {
         ev.preventDefault();
@@ -215,7 +234,7 @@ function secaoDirecao() {
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return alert("Digite um e-mail válido.");
         acao(ev.target.querySelector("button"), async () => { await api.adicionarAdmin(e); ev.target.reset(); desenhar(); });
       } },
-      el("label", {}, "Adicionar e-mail", el("input", { name: "email", type: "email", placeholder: "nome@servidor.educacao.sp.gov.br" })),
+      el("label", {}, "Adicionar e-mail", el("input", { name: "email", type: "email", placeholder: "nome@gmail.com" })),
       el("button", { class: "pn-b sim", type: "submit" }, "Adicionar")));
 }
 
