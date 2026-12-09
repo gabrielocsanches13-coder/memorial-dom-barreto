@@ -2,7 +2,8 @@
   MURAL DE OPINIÕES DOS ALUNOS
   ----------------------------
   Mostra os bilhetes aprovados pela direção num "varal" e deixa o aluno
-  escrever o seu depois de entrar com o usuário e a senha que a direção entregou.
+  escrever o seu só com o nome e o código da escola (definido pela direção no painel).
+  Por baixo, o site usa o login anônimo do Firebase, que o aluno nem vê.
   (O login com a conta Google da escola foi tirado: a Secretaria da Educação
   bloqueia apps de fora nas contas @al.educacao.sp.gov.br, erro access_not_configured.)
   As regras de quem pode ler e escrever ficam no Firebase (ferramentas/firestore.rules),
@@ -15,7 +16,7 @@ const $ = id => document.getElementById(id);
 const caixa = $("opCaixa"), bilhetes = $("varalBilhetes"), vazio = $("varalVazio"), conta = $("varalConta");
 const calmo = () => document.documentElement.classList.contains("calmo") || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let api = null, usuario = null, extra = null;
+let api = null, usuario = null, extra = null, enviando = false;
 
 /* ---------- utilidades ---------- */
 function el(tag, attrs = {}, ...filhos) {
@@ -37,7 +38,7 @@ function aviso(texto, tipo = "info") {
   return el("p", { class: "op-aviso " + tipo, role: tipo === "erro" ? "alert" : "status" }, texto);
 }
 function trocar(...filhos) {
-  caixa.replaceChildren(...filhos);
+  caixa.replaceChildren(...filhos.filter(Boolean));
   if (!calmo()) caixa.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: "cubic-bezier(.22,1,.36,1)" });
 }
 
@@ -87,13 +88,14 @@ function telaEntrar(msg) {
 
 function telaContaErrada() {
   trocar(el("div", { class: "op-entrar" },
-    el("h3", {}, "Entre com usuário e senha"),
-    aviso(`Você entrou com ${usuario.email}. Para escrever no mural, use o usuário e a senha que a direção da escola entregou.`, "erro"),
-    el("button", { class: "btn verde", type: "button", onclick: () => api.sair() }, "Sair e entrar com usuário e senha")
+    el("h3", {}, "Escreva o seu bilhete"),
+    aviso(`Você entrou com ${usuario.email}. Para escrever no mural, saia desta conta e use o seu nome e o código da escola.`, "erro"),
+    el("button", { class: "btn verde", type: "button", onclick: () => api.sair() }, "Sair desta conta")
   ));
 }
 
 function cabecalhoConta() {
+  if (!usuario || usuario.anonimo) return null;
   return el("div", { class: "op-quem" },
     el("span", { class: "op-avatar", "aria-hidden": "true" }, (extra?.nome || usuario.nome || "A").trim()[0].toUpperCase()),
     el("span", {}, "Conectado como ", el("b", {}, extra?.nome || usuario.nome || "aluno")),
@@ -118,7 +120,9 @@ function telaStatus(minha) {
 function confirmarApagar() { return window.__opinioesFake ? true : window.confirm("Apagar este bilhete?"); }
 
 function telaFormulario() {
-  const nome = primeiroNome(extra?.nome || usuario.nome);
+  // Sem conta (login anônimo, invisível): o aluno escreve o nome e o código da escola.
+  const semConta = !usuario || usuario.anonimo;
+  const nome = semConta ? "" : primeiroNome(extra?.nome || usuario.nome);
   const etapaFixa = extra?.etapa;
   const min = cfg.minCaracteres || 20, max = cfg.maxCaracteres || 500;
   const cont = el("span", { class: "op-cont", "aria-live": "polite" }, `0/${max}`);
@@ -130,24 +134,45 @@ function telaFormulario() {
       ev.preventDefault();
       const f = ev.target, texto = f.texto.value.trim().replace(/\s+\n/g, "\n");
       erro.replaceChildren();
+      const nomeDigitado = semConta ? f.nome.value.trim().replace(/\s+/g, " ") : "";
+      if (semConta && nomeDigitado.length < 2) return erro.append(aviso("Escreva o seu nome.", "erro"));
       if (texto.length < min) return erro.append(aviso(`Escreva pelo menos ${min} caracteres.`, "erro"));
-      const ruins = palavrasProibidas(texto);
+      const ruins = palavrasProibidas(texto + " " + nomeDigitado);
       if (ruins.length) return erro.append(aviso("Seu bilhete tem palavras que não podem aparecer no mural da escola. Reescreva com outras palavras.", "erro"));
+      if (semConta && !f.codigo.value.trim()) return erro.append(aviso("Escreva o código da escola.", "erro"));
       if (!f.aceite.checked) return erro.append(aviso("Marque a caixa de autorização para enviar.", "erro"));
       const bt = f.querySelector("button[type=submit]"); bt.disabled = true; bt.textContent = "Enviando…";
-      const publico = { texto, nome: f.anonimo.checked ? "Aluno(a)" : nome || "Aluno(a)", etapa: etapaFixa || f.etapa.value };
+      const nomePublico = f.anonimo.checked ? "Aluno(a)" : (semConta ? primeiroNome(nomeDigitado) : nome) || "Aluno(a)";
+      const publico = { texto, nome: nomePublico, etapa: etapaFixa || f.etapa.value };
       try {
-        await api.enviarOpiniao(usuario.uid, publico, { email: usuario.email, nomeCompleto: extra?.nome || usuario.nome || "" });
+        if (semConta) {
+          enviando = true;
+          if (!usuario) { const cred = await api.entrarAnonimo(); usuario = { uid: cred.user.uid, email: "", nome: "", anonimo: true }; }
+          await api.enviarOpiniao(usuario.uid, publico, { nomeCompleto: nomeDigitado.slice(0, 80), codigo: f.codigo.value.trim() });
+        } else {
+          await api.enviarOpiniao(usuario.uid, publico, { email: usuario.email, nomeCompleto: extra?.nome || usuario.nome || "" });
+        }
+        enviando = false;
         telaStatus({ ...publico, status: "pendente" });
         confeteBilhete();
-      } catch (e) { bt.disabled = false; bt.textContent = "Pendurar no varal"; erro.append(aviso(erroAmigavel(e), "erro")); }
+      } catch (e) {
+        enviando = false;
+        bt.disabled = false; bt.textContent = "Pendurar no varal";
+        const c = (e && e.code) || "";
+        erro.append(aviso(semConta && c.includes("permission-denied")
+          ? "Código da escola incorreto. Confira com a direção ou com o seu professor."
+          : erroAmigavel(e), "erro"));
+      }
     } },
+    semConta ? el("label", { class: "op-campo curto" }, "Seu nome", el("input", { name: "nome", required: true, maxlength: "60", autocomplete: "name" })) : null,
     el("label", { class: "op-campo" }, "Seu bilhete", ta, cont),
     etapaFixa ? el("p", { class: "op-etapa" }, "Etapa: ", el("b", {}, etapaFixa)) :
       el("label", { class: "op-campo curto" }, "Você estuda no",
         el("select", { name: "etapa", required: true }, el("option", { value: "" }, "Escolha…"), ...(cfg.etapas || []).map(t => el("option", { value: t }, t)))),
+    semConta ? el("label", { class: "op-campo curto" }, "Código da escola",
+      el("input", { name: "codigo", required: true, maxlength: "40", autocomplete: "off", autocapitalize: "none", spellcheck: "false", placeholder: "Peça à direção ou ao professor" })) : null,
     el("label", { class: "op-check" }, el("input", { type: "checkbox", name: "anonimo" }), el("span", {}, `Não mostrar meu nome (aparece "Aluno(a)" em vez de ${nome || "seu primeiro nome"})`)),
-    el("label", { class: "op-check" }, el("input", { type: "checkbox", name: "aceite" }), el("span", {}, "Autorizo que este bilhete, com meu primeiro nome e minha etapa, apareça no mural depois de aprovado pela direção. Meu e-mail não aparece para ninguém além da direção.")),
+    el("label", { class: "op-check" }, el("input", { type: "checkbox", name: "aceite" }), el("span", {}, "Autorizo que este bilhete, com meu primeiro nome e minha etapa, apareça no mural depois de aprovado pela direção.")),
     el("button", { class: "btn ouro", type: "submit" }, "Pendurar no varal"),
     erro
   );
@@ -168,11 +193,14 @@ function confeteBilhete() {
 
 /* ---------- ligar tudo ---------- */
 async function aoEntrar(u) {
+  if (enviando) { usuario = u; return; }
+  if (u && u.anonimo && usuario && usuario.uid === u.uid) return;
   usuario = u; extra = null;
-  if (!u) return telaEntrar();
+  if (!u) return telaFormulario();
   trocar(aviso("Carregando…"));
   try {
-    if (contaDaEscola(u.email)) {
+    if (u.anonimo) { /* aluno sem conta: só confere se já mandou um bilhete */ }
+    else if (contaDaEscola(u.email)) {
       extra = await api.contaEscola(u.uid);
       if (!extra) { trocar(aviso("Esta conta foi desativada pela direção.", "erro")); return api.sair(); }
     } else if (!dominioOk(u.email)) return telaContaErrada();
